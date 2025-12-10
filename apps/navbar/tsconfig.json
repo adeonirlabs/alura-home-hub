@@ -5,7 +5,7 @@
 		"declarationDir": "dist",
 		"ignoreDeprecations": "6.0"
 	},
-	"files": ["src/home-hub-hello.tsx"],
+	"files": ["src/home-hub-navbar.tsx"],
 	"include": ["src/**/*"],
 	"exclude": ["src/**/*.test*"]
 }

@@ -1,5 +1,5 @@
 {
-	"name": "@home-hub/hello",
+	"name": "@home-hub/navbar",
 	"scripts": {
 		"start": "webpack serve --port 9001",
 		"start:standalone": "webpack serve --port 9001 --env standalone",
@@ -43,5 +43,5 @@
 		"webpack-dev-server": "5.2.2",
 		"webpack-merge": "6.0.1"
 	},
-	"types": "dist/home-hub-hello.d.ts"
+	"types": "dist/home-hub-navbar.d.ts"
 }

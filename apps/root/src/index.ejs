@@ -33,7 +33,11 @@
       as="module"
     />
     <link rel="preload" href="https://esm.sh/react@19.1.0" as="module" />
-    <link rel="preload" href="https://esm.sh/react-dom@19.1.0/client" as="module" />
+    <link
+      rel="preload"
+      href="https://esm.sh/react-dom@19.1.0/client"
+      as="module"
+    />
 
     <!-- Add your organization's prod import map URL to this script's src  -->
     <!-- <script type="injector-importmap" src="/importmap.json"></script> -->
@@ -43,7 +47,7 @@
       {
         "imports": {
           "@home-hub/root-config": "//localhost:9000/home-hub-root-config.js",
-          "@home-hub/hello": "//localhost:9001/home-hub-hello.js"
+          "@home-hub/navbar": "//localhost:9001/home-hub-navbar.js"
         }
       }
     </script>

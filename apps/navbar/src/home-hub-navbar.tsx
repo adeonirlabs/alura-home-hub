@@ -7,8 +7,7 @@ const lifecycles = singleSpaReact({
   React,
   ReactDOMClient,
   rootComponent: Root,
-  errorBoundary(_err, _infoo_propsps) {
-    // Customize the root error boundary for your microfrontend here.
+  errorBoundary(_err, _info, _props) {
     return null
   },
 })
