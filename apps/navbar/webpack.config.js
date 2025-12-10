@@ -10,7 +10,17 @@ module.exports = (webpackConfigEnv, argv) => {
     outputSystemJS: false,
   })
 
+  defaultConfig.module.rules = defaultConfig.module.rules.filter((rule) => !rule.test?.toString().includes('css'))
+
   return merge(defaultConfig, {
     externals: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'single-spa-react'],
+    module: {
+      rules: [
+        {
+          test: /\.css$/,
+          use: ['style-loader', 'css-loader', 'postcss-loader'],
+        },
+      ],
+    },
   })
 }
