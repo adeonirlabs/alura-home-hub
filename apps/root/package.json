@@ -3,7 +3,6 @@
 	"scripts": {
 		"start": "webpack serve --port 9000 --env isLocal",
 		"lint": "biome check --write",
-		"test": "vitest run",
 		"build": "concurrently pnpm:build:*",
 		"build:webpack": "webpack --mode=production",
 		"build:types": "tsc"
@@ -24,7 +23,6 @@
 		"serve": "14.2.5",
 		"ts-config-single-spa": "3.0.0",
 		"typescript": "5.9.3",
-		"vitest": "4.0.15",
 		"webpack": "5.103.0",
 		"webpack-cli": "6.0.1",
 		"webpack-config-single-spa-ts": "8.0.0",

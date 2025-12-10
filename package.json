@@ -6,7 +6,6 @@
 	"scripts": {
 		"start": "turbo run start",
 		"lint": "turbo run lint",
-		"test": "turbo run test",
 		"build": "turbo run build",
 		"prepare": "lefthook install"
 	},

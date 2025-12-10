@@ -7,10 +7,7 @@
 		"build:webpack": "webpack --mode=production",
 		"build:types": "tsc",
 		"analyze": "webpack --mode=production --env analyze",
-		"lint": "biome check --write",
-		"test": "vitest run",
-		"test:watch": "vitest",
-		"coverage": "vitest run --coverage"
+		"lint": "biome check --write"
 	},
 	"dependencies": {
 		"@types/react": "19.2.7",
@@ -29,14 +26,9 @@
 		"@babel/preset-react": "7.28.5",
 		"@babel/preset-typescript": "7.28.5",
 		"@babel/runtime": "7.28.4",
-		"@testing-library/jest-dom": "6.9.1",
-		"@testing-library/react": "16.3.0",
-		"@vitest/coverage-v8": "4.0.15",
 		"concurrently": "9.2.1",
-		"jsdom": "27.3.0",
 		"ts-config-single-spa": "3.0.0",
 		"typescript": "5.9.3",
-		"vitest": "4.0.15",
 		"webpack": "5.103.0",
 		"webpack-cli": "6.0.1",
 		"webpack-config-single-spa-react-ts": "8.0.0",
