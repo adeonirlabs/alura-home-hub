@@ -4,7 +4,6 @@
 		"start": "webpack serve --port 9000 --env isLocal",
 		"lint": "biome check --write",
 		"test": "vitest run",
-		"prepare": "lefthook install",
 		"build": "concurrently pnpm:build:*",
 		"build:webpack": "webpack --mode=production",
 		"build:types": "tsc"
@@ -20,10 +19,8 @@
 		"@babel/preset-env": "7.28.5",
 		"@babel/preset-typescript": "7.28.5",
 		"@babel/runtime": "7.28.4",
-		"@biomejs/biome": "2.3.8",
 		"concurrently": "9.2.1",
 		"html-webpack-plugin": "5.6.5",
-		"lefthook": "2.0.9",
 		"serve": "14.2.5",
 		"ts-config-single-spa": "3.0.0",
 		"typescript": "5.9.3",

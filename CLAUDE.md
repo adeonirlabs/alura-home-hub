@@ -47,15 +47,20 @@ Import maps are defined in `apps/root/src/index.ejs`:
 - Shared dependencies (single-spa) loaded from CDN
 - Local overrides injected when running in dev mode
 
+## Tooling
+
+- **Biome**: Linting and formatting (config at workspace root, packages extend with `"extends": "//"`)
+- **Lefthook**: Git hooks (config at workspace root only, not in individual packages)
+- **Vitest**: Testing framework
+
 ## Code Style
 
-- Biome for linting and formatting (config at workspace root, packages extend with `"extends": "//"`)
 - 2 spaces for JS/TS indentation, tabs for other files
 - Single quotes for JS/TS, double quotes for JSX
 - Semicolons as needed (omitted when possible)
 - Trailing commas everywhere
 - Line width 120 characters
-- Organize imports automatically enabled
+- Organize imports automatically
 
 ## Memory
 
