@@ -1,11 +1,11 @@
 import { registerApplication, start } from 'single-spa'
 
 registerApplication({
-  name: '@home-hub/navbar',
+  name: '@home-hub/sidebar',
   app: () =>
     import(
       /* webpackIgnore: true */ // @ts-expect-error-next
-      '@home-hub/navbar'
+      '@home-hub/sidebar'
     ),
   activeWhen: ['/'],
 })
