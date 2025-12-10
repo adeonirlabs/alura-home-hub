@@ -9,8 +9,8 @@
 		"build:types": "tsc"
 	},
 	"dependencies": {
-		"@types/systemjs": "6.1.1",
-		"@types/webpack-env": "1.16.2",
+		"@types/systemjs": "6.15.4",
+		"@types/webpack-env": "1.18.8",
 		"single-spa": "6.0.3"
 	},
 	"devDependencies": {

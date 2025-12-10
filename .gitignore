@@ -63,6 +63,7 @@ dist
 # Editor directories and files
 .idea
 .husky
+.turbo
 *.suo
 *.ntvs*
 *.njsproj
