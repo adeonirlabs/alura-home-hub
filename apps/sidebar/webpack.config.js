@@ -1,3 +1,4 @@
+const path = require('node:path')
 const { merge } = require('webpack-merge')
 const singleSpaDefaults = require('webpack-config-single-spa-react-ts')
 
@@ -14,6 +15,11 @@ module.exports = (webpackConfigEnv, argv) => {
 
   return merge(defaultConfig, {
     externals: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'single-spa-react'],
+    resolve: {
+      alias: {
+        '~': path.resolve(__dirname, 'src'),
+      },
+    },
     module: {
       rules: [
         {

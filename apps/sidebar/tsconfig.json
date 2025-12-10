@@ -3,7 +3,10 @@
 	"compilerOptions": {
 		"jsx": "react-jsx",
 		"declarationDir": "dist",
-		"moduleResolution": "bundler"
+		"moduleResolution": "bundler",
+		"paths": {
+			"~/*": ["./src/*"]
+		}
 	},
 	"files": ["src/home-hub-sidebar.tsx"],
 	"include": ["src/**/*"],

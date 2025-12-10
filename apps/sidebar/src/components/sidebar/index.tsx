@@ -1,8 +1,8 @@
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { useState } from 'react'
+import { useSidebar } from '~/hooks/use-sidebar'
 
 export function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false)
+  const { collapsed, toggle } = useSidebar()
 
   return (
     <div
@@ -11,7 +11,7 @@ export function Sidebar() {
       <div className="flex h-14 items-center gap-2 border-zinc-200 border-b px-4">
         <button
           type="button"
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={toggle}
           className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-zinc-200"
         >
           {collapsed ? <PanelLeftOpen className="size-5" /> : <PanelLeftClose className="size-5" />}
