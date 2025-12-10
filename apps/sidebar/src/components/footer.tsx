@@ -1,0 +1,40 @@
+import type { LucideIcon } from 'lucide-react'
+import { cn } from '~/lib/utils'
+
+type MenuItem = {
+  title: string
+  url: string
+  icon: LucideIcon
+}
+
+type FooterProps = {
+  items: MenuItem[]
+  collapsed?: boolean
+}
+
+export function Footer({ items, collapsed }: FooterProps) {
+  return (
+    <nav className="flex flex-col">
+      {items.map((item) => (
+        <a
+          key={item.title}
+          href={item.url}
+          className={cn(
+            'flex items-center rounded-md transition-colors hover:bg-zinc-200',
+            collapsed ? 'my-0.5 size-8 justify-center' : 'h-9 gap-2 px-2',
+          )}
+        >
+          <item.icon className="pointer-events-none size-4 shrink-0 text-zinc-600" />
+          <span
+            className={cn(
+              'overflow-hidden whitespace-nowrap text-sm transition-all delay-150 duration-300',
+              collapsed ? 'w-0 opacity-0' : 'w-auto opacity-100',
+            )}
+          >
+            {item.title}
+          </span>
+        </a>
+      ))}
+    </nav>
+  )
+}
