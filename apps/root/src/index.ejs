@@ -58,7 +58,10 @@
   </head>
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
-    <main></main>
+    <div id="app" class="flex min-h-screen">
+      <aside id="sidebar"></aside>
+      <main id="content" class="flex-1"></main>
+    </div>
     <script>
       window.importMapInjector.initPromise.then(() => {
         import("@home-hub/root-config");

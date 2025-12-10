@@ -3,7 +3,7 @@
 	"compilerOptions": {
 		"jsx": "react-jsx",
 		"declarationDir": "dist",
-		"ignoreDeprecations": "6.0"
+		"moduleResolution": "bundler"
 	},
 	"files": ["src/home-hub-sidebar.tsx"],
 	"include": ["src/**/*"],

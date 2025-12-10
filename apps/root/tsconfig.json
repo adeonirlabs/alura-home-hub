@@ -3,7 +3,7 @@
 	"files": ["src/home-hub-root-config.ts"],
 	"compilerOptions": {
 		"declarationDir": "dist",
-		"ignoreDeprecations": "6.0"
+		"moduleResolution": "bundler"
 	},
 	"include": ["src/**/*"],
 	"exclude": ["src/**/*.test*"]

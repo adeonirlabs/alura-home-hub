@@ -8,6 +8,9 @@ registerApplication({
       '@home-hub/sidebar'
     ),
   activeWhen: ['/'],
+  customProps: {
+    domElement: document.getElementById('sidebar'),
+  },
 })
 
 start({
