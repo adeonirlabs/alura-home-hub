@@ -1,0 +1,14 @@
+{
+	"extends": "ts-config-single-spa",
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"declarationDir": "dist",
+		"moduleResolution": "bundler",
+		"paths": {
+			"~/*": ["./src/*"]
+		}
+	},
+	"files": ["src/home-hub-dashboard.tsx"],
+	"include": ["src/**/*"],
+	"exclude": ["src/**/*.test*"]
+}

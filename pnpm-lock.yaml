@@ -18,7 +18,7 @@ importers:
         specifier: 2.6.3
         version: 2.6.3
 
-  apps/navbar:
+  apps/dashboard:
     dependencies:
       '@types/react':
         specifier: 19.2.7
@@ -32,6 +32,9 @@ importers:
       '@types/webpack-env':
         specifier: 1.18.8
         version: 1.18.8
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
       lucide-react:
         specifier: 0.557.0
         version: 0.557.0(react@19.2.1)
@@ -47,6 +50,9 @@ importers:
       single-spa-react:
         specifier: 6.0.2
         version: 6.0.2(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react@19.2.1)
+      tailwind-merge:
+        specifier: 3.4.0
+        version: 3.4.0
       tailwindcss:
         specifier: 4.1.17
         version: 4.1.17

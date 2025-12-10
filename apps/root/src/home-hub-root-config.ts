@@ -13,6 +13,19 @@ registerApplication({
   },
 })
 
+registerApplication({
+  name: '@home-hub/dashboard',
+  app: () =>
+    import(
+      /* webpackIgnore: true */ // @ts-expect-error-next
+      '@home-hub/dashboard'
+    ),
+  activeWhen: ['/'],
+  customProps: {
+    domElement: document.getElementById('content'),
+  },
+})
+
 start({
   urlRerouteOnly: true,
 })
