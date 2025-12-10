@@ -1,0 +1,8 @@
+pre-commit:
+  parallel: true
+  commands:
+    check:
+      glob: "*.{js,ts,tsx,json}"
+      run: pnpm exec biome check --write --staged --no-errors-on-unmatched
+    test:
+      run: pnpm test
