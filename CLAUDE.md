@@ -19,9 +19,10 @@ pnpm build     # Build all packages
 From individual packages:
 
 ```bash
-pnpm --filter @home-hub/root-config start        # Start root-config only
-pnpm --filter @home-hub/navbar start             # Start navbar only
-pnpm --filter @home-hub/navbar start:standalone  # Start navbar in standalone mode
+pnpm --filter @home-hub/root-config start          # Start root-config only
+pnpm --filter @home-hub/sidebar start              # Start sidebar only
+pnpm --filter @home-hub/dashboard start            # Start dashboard only
+pnpm --filter @home-hub/sidebar analyze            # Analyze sidebar bundle size
 ```
 
 ## Architecture
@@ -31,7 +32,8 @@ Single-SPA micro-frontend architecture with shared dependencies loaded from CDN.
 ### Port Assignments
 
 - **Root Config** (`apps/root`): Port 9000 - orchestrates micro-frontends via import maps
-- **Navbar** (`apps/navbar`): Port 9001 - React micro-frontend with Tailwind CSS
+- **Sidebar** (`apps/sidebar`): Port 9001 - React micro-frontend with Tailwind CSS, Radix UI, Framer Motion
+- **Dashboard** (`apps/dashboard`): Port 9002 - React micro-frontend with Tailwind CSS
 
 ### Import Maps
 
@@ -48,6 +50,7 @@ Import maps are defined in `apps/root/src/index.ejs`:
 3. Add to import map in `apps/root/src/index.ejs` (both CDN and local sections)
 4. Register in `apps/root/src/home-hub-root-config.ts` with `registerApplication()`
 5. Add externals to webpack config for shared dependencies
+6. Assign the next available port (9001, 9002, 9003...)
 
 ## Tooling
 
@@ -64,6 +67,6 @@ Import maps are defined in `apps/root/src/index.ejs`:
 - Line width 120 characters
 - Organize imports automatically
 
-## Memory
+## Package Management
 
-- Before installing a new package, always check for latest version available, e.g. `npm view {package name} version`
+- Always use `pnpm add {package}` to install dependencies, never add manually to package.json

@@ -20,7 +20,7 @@ export function Footer({ items, collapsed }: FooterProps) {
           key={item.title}
           href={item.url}
           className={cn(
-            'flex items-center rounded-md transition-colors hover:bg-zinc-200',
+            'flex items-center rounded-md transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
             collapsed ? 'my-0.5 size-8 justify-center' : 'h-9 gap-2 px-2',
           )}
         >

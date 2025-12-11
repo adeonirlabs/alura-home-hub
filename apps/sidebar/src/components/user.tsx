@@ -72,7 +72,7 @@ export function User({ user, items, collapsed }: UserProps) {
           <button
             type="button"
             className={cn(
-              'flex cursor-pointer items-center rounded-md outline-0 transition-colors hover:bg-zinc-200',
+              'flex cursor-pointer items-center rounded-md outline-0 transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
               collapsed ? 'justify-center' : 'w-full',
             )}
           >
@@ -97,7 +97,7 @@ export function User({ user, items, collapsed }: UserProps) {
                 <Fragment key={item.title}>
                   {item.separator && <DropdownMenu.Separator />}
                   <div>
-                    <DropdownMenu.Item>
+                    <DropdownMenu.Item className="hover:[&_svg]:text-indigo-500">
                       <item.icon className="pointer-events-none size-4 shrink-0 text-zinc-600" />
                       {item.title}
                     </DropdownMenu.Item>

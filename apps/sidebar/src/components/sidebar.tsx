@@ -38,7 +38,7 @@ export function Sidebar({ user, userItems, footerItems }: SidebarProps) {
         <button
           type="button"
           onClick={toggle}
-          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-zinc-200"
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-300 hover:bg-zinc-200"
         >
           {collapsed ? <PanelLeftOpen className="size-5" /> : <PanelLeftClose className="size-5" />}
         </button>
@@ -49,7 +49,7 @@ export function Sidebar({ user, userItems, footerItems }: SidebarProps) {
           )}
         >
           <span className="font-bold text-xl">Home</span>
-          <span className="font-light text-xl">Hub</span>
+          <span className="font-light text-indigo-500 text-xl">Hub</span>
         </div>
       </div>
 
