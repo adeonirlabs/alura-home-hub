@@ -1,5 +1,5 @@
 import { Users } from 'lucide-react'
-import { Card } from '~/components/ui/card'
+import { Card } from '~/components/ui'
 import { cn } from '~/lib/utils'
 
 type MembersCardProps = {

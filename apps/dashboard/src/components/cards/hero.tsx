@@ -1,5 +1,5 @@
 import visionaryTechnology from '~/assets/visionary-technology.svg'
-import { Card } from '~/components/ui/card'
+import { Card } from '~/components/ui'
 import { cn } from '~/lib/utils'
 
 type HeroCardProps = {
