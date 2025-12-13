@@ -1,5 +1,7 @@
 {
 	"name": "@home-hub/dashboard",
+	"version": "0.0.1",
+	"private": true,
 	"scripts": {
 		"start": "webpack serve --port 9002",
 		"start:standalone": "webpack serve --port 9002 --env standalone",
@@ -15,13 +17,13 @@
 		"@types/systemjs": "6.15.4",
 		"@types/webpack-env": "1.18.8",
 		"clsx": "2.1.1",
-		"lucide-react": "0.557.0",
-		"react": "19.2.1",
-		"react-dom": "19.2.1",
+		"lucide-react": "0.561.0",
+		"react": "19.2.3",
+		"react-dom": "19.2.3",
 		"single-spa": "6.0.3",
 		"single-spa-react": "6.0.2",
 		"tailwind-merge": "3.4.0",
-		"tailwindcss": "4.1.17"
+		"tailwindcss": "4.1.18"
 	},
 	"devDependencies": {
 		"@babel/core": "7.28.5",
@@ -30,7 +32,7 @@
 		"@babel/preset-react": "7.28.5",
 		"@babel/preset-typescript": "7.28.5",
 		"@babel/runtime": "7.28.4",
-		"@tailwindcss/postcss": "4.1.17",
+		"@tailwindcss/postcss": "4.1.18",
 		"concurrently": "9.2.1",
 		"css-loader": "7.1.2",
 		"postcss": "8.5.6",

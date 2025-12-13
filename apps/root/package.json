@@ -1,5 +1,7 @@
 {
 	"name": "@home-hub/root-config",
+	"version": "0.0.1",
+	"private": true,
 	"scripts": {
 		"start": "webpack serve --port 9000 --env isLocal",
 		"lint": "biome check --write",
