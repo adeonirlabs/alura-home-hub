@@ -1,5 +1,7 @@
 import { registerApplication, start } from 'single-spa'
 
+const authRoutes = ['/signin', '/signup']
+
 registerApplication({
   name: '@home-hub/sidebar',
   app: () =>
@@ -7,7 +9,7 @@ registerApplication({
       /* webpackIgnore: true */ // @ts-expect-error-next
       '@home-hub/sidebar'
     ),
-  activeWhen: ['/'],
+  activeWhen: (location) => !authRoutes.includes(location.pathname),
   customProps: {
     domElement: document.getElementById('sidebar'),
   },
@@ -20,9 +22,22 @@ registerApplication({
       /* webpackIgnore: true */ // @ts-expect-error-next
       '@home-hub/dashboard'
     ),
-  activeWhen: ['/'],
+  activeWhen: (location) => !authRoutes.includes(location.pathname),
   customProps: {
     domElement: document.getElementById('content'),
+  },
+})
+
+registerApplication({
+  name: '@home-hub/auth',
+  app: () =>
+    import(
+      /* webpackIgnore: true */ // @ts-expect-error-next
+      '@home-hub/auth'
+    ),
+  activeWhen: authRoutes,
+  customProps: {
+    domElement: document.getElementById('app'),
   },
 })
 
