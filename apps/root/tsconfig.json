@@ -1,10 +1,10 @@
 {
-	"extends": "ts-config-single-spa",
-	"files": ["src/home-hub-root-config.ts"],
-	"compilerOptions": {
-		"declarationDir": "dist",
-		"moduleResolution": "bundler"
-	},
-	"include": ["src/**/*"],
-	"exclude": ["src/**/*.test*"]
+  "extends": "ts-config-single-spa",
+  "files": ["src/home-hub-root-config.ts"],
+  "compilerOptions": {
+    "declarationDir": "dist",
+    "moduleResolution": "bundler"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.test*"]
 }

@@ -1,13 +1,13 @@
 {
-	"extends": "ts-config-single-spa",
-	"compilerOptions": {
-		"declarationDir": "dist",
-		"moduleResolution": "bundler",
-		"paths": {
-			"~/*": ["./src/*"]
-		}
-	},
-	"files": ["src/home-hub-auth.ts"],
-	"include": ["src/**/*"],
-	"exclude": ["src/**/*.test*"]
+  "extends": "ts-config-single-spa",
+  "compilerOptions": {
+    "declarationDir": "dist",
+    "moduleResolution": "bundler",
+    "paths": {
+      "~/*": ["./src/*"]
+    }
+  },
+  "files": ["src/home-hub-auth.ts"],
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.test*"]
 }

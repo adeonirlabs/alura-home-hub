@@ -1,5 +1,8 @@
 pre-commit:
   commands:
-    check:
-      glob: "*.{js,ts,tsx,json,css}"
+    biome:
+      glob: '*.{js,ts,tsx,json,css}'
       run: pnpm exec biome check --write --staged --no-errors-on-unmatched
+    prettier:
+      glob: '*.vue'
+      run: pnpm exec oxlint {staged_files} && pnpm exec prettier --write {staged_files}

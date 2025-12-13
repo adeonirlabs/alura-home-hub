@@ -1,35 +1,35 @@
 {
-	"name": "@home-hub/root-config",
-	"version": "0.0.1",
-	"private": true,
-	"scripts": {
-		"start": "webpack serve --port 9000 --env isLocal",
-		"lint": "biome check --write",
-		"build": "concurrently pnpm:build:*",
-		"build:webpack": "webpack --mode=production",
-		"build:types": "tsc"
-	},
-	"dependencies": {
-		"@types/systemjs": "6.15.4",
-		"@types/webpack-env": "1.18.8",
-		"single-spa": "6.0.3"
-	},
-	"devDependencies": {
-		"@babel/core": "7.28.5",
-		"@babel/plugin-transform-runtime": "7.28.5",
-		"@babel/preset-env": "7.28.5",
-		"@babel/preset-typescript": "7.28.5",
-		"@babel/runtime": "7.28.4",
-		"concurrently": "9.2.1",
-		"html-webpack-plugin": "5.6.5",
-		"serve": "14.2.5",
-		"ts-config-single-spa": "3.0.0",
-		"typescript": "5.9.3",
-		"webpack": "5.103.0",
-		"webpack-cli": "6.0.1",
-		"webpack-config-single-spa-ts": "8.0.0",
-		"webpack-dev-server": "5.2.2",
-		"webpack-merge": "6.0.1"
-	},
-	"types": "dist/home-hub-root-config.d.ts"
+  "name": "@home-hub/root-config",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start": "webpack serve --port 9000 --env isLocal",
+    "lint": "biome check --write",
+    "build": "concurrently pnpm:build:*",
+    "build:webpack": "webpack --mode=production",
+    "build:types": "tsc"
+  },
+  "dependencies": {
+    "@types/systemjs": "6.15.4",
+    "@types/webpack-env": "1.18.8",
+    "single-spa": "6.0.3"
+  },
+  "devDependencies": {
+    "@babel/core": "7.28.5",
+    "@babel/plugin-transform-runtime": "7.28.5",
+    "@babel/preset-env": "7.28.5",
+    "@babel/preset-typescript": "7.28.5",
+    "@babel/runtime": "7.28.4",
+    "concurrently": "9.2.1",
+    "html-webpack-plugin": "5.6.5",
+    "serve": "14.2.5",
+    "ts-config-single-spa": "3.0.0",
+    "typescript": "5.9.3",
+    "webpack": "5.103.0",
+    "webpack-cli": "6.0.1",
+    "webpack-config-single-spa-ts": "8.0.0",
+    "webpack-dev-server": "5.2.2",
+    "webpack-merge": "6.0.1"
+  },
+  "types": "dist/home-hub-root-config.d.ts"
 }

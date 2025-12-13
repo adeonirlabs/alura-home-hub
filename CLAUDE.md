@@ -22,7 +22,6 @@ From individual packages:
 pnpm --filter @home-hub/root-config start          # Start root-config only
 pnpm --filter @home-hub/sidebar start              # Start sidebar only
 pnpm --filter @home-hub/dashboard start            # Start dashboard only
-pnpm --filter @home-hub/sidebar analyze            # Analyze sidebar bundle size
 ```
 
 ## Architecture
@@ -34,6 +33,7 @@ Single-SPA micro-frontend architecture with shared dependencies loaded from CDN.
 - **Root Config** (`apps/root`): Port 9000 - orchestrates micro-frontends via import maps
 - **Sidebar** (`apps/sidebar`): Port 9001 - React micro-frontend with Tailwind CSS, Radix UI, Framer Motion
 - **Dashboard** (`apps/dashboard`): Port 9002 - React micro-frontend with Tailwind CSS
+- **Auth** (`apps/auth`): Port 9003 - Vue micro-frontend with Tailwind CSS
 
 ### Import Maps
 
@@ -55,13 +55,35 @@ Import maps are defined in `apps/root/src/index.ejs`:
 ## Tooling
 
 - **Turborepo**: Parallel task execution across packages
-- **Biome**: Linting and formatting
+- **Biome**: Linting and formatting for JS/TS/JSON/CSS files
+- **Oxlint**: Linting for Vue files
+- **Prettier**: Formatting for Vue files (Biome has poor Vue support)
 - **Lefthook**: Pre-commit hooks
+
+### Linting Strategy
+
+The monorepo uses different tools for React and Vue MFEs:
+
+| Tool     | Purpose    | Files                    |
+| -------- | ---------- | ------------------------ |
+| Biome    | Lint + Fmt | `*.{js,ts,tsx,json,css}` |
+| Oxlint   | Lint       | `*.vue`                  |
+| Prettier | Format     | `*.vue`                  |
+
+**Configuration inheritance pattern:**
+
+- Root configs: `biome.json`, `oxlint.json`, `.prettierrc`
+- Each MFE extends the root config (e.g., `"extends": ["../../oxlint.json"]`)
+
+**Pre-commit hooks (lefthook.yml):**
+
+- Biome runs on js, ts, tsx, json, css files
+- Oxlint + Prettier runs on vue files
 
 ## Code Style
 
-- 2 spaces for JS/TS indentation, tabs for other files
-- Single quotes for JS/TS, double quotes for JSX
+- 2 spaces for js|ts indentation
+- Single quotes for js|ts, double quotes for jsx
 - Semicolons omitted when possible
 - Trailing commas everywhere
 - Line width 120 characters
