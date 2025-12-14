@@ -1,30 +1,31 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { navigateToUrl } from 'single-spa'
 import { z } from 'zod'
-import { Button, Checkbox, Input, Label, Link } from './ui'
+import { Button, Input, Label, Link } from './ui'
 
+const name = ref('')
 const email = ref('')
 const password = ref('')
-const rememberMe = ref(false)
-const errors = ref<{ email?: string; password?: string }>({})
-
-const user = {
-  email: 'me@home-hub.com',
-  password: '123456',
-}
+const errors = ref<{ name?: string; email?: string; password?: string }>({})
 
 const schema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.email('Invalid email format'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
 })
 
 function handleSubmit() {
-  const result = schema.safeParse({ email: email.value, password: password.value })
+  const result = schema.safeParse({
+    name: name.value,
+    email: email.value,
+    password: password.value,
+  })
 
   if (!result.success) {
     const fieldErrors = result.error.flatten().fieldErrors
     errors.value = {
+      name: fieldErrors.name?.[0],
       email: fieldErrors.email?.[0],
       password: fieldErrors.password?.[0],
     }
@@ -32,17 +33,25 @@ function handleSubmit() {
   }
 
   errors.value = {}
-
-  if (email.value === user.email && password.value === user.password) {
-    navigateToUrl('/dashboard')
-  } else {
-    alert('Invalid credentials')
-  }
+  navigateToUrl('/dashboard')
 }
 </script>
 
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-6">
+    <div class="space-y-2">
+      <Label for="name">Name</Label>
+      <Input
+        id="name"
+        v-model="name"
+        type="text"
+        placeholder="John Doe"
+        autocomplete="name"
+        :class="{ 'border-red-500': errors.name }"
+      />
+      <p v-if="errors.name" class="-mt-1 text-xs text-red-500">{{ errors.name }}</p>
+    </div>
+
     <div class="space-y-2">
       <Label for="email">Email</Label>
       <Input
@@ -62,27 +71,18 @@ function handleSubmit() {
         id="password"
         v-model="password"
         type="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
+        placeholder="Create a password"
+        autocomplete="new-password"
         :class="{ 'border-red-500': errors.password }"
       />
       <p v-if="errors.password" class="-mt-1 text-xs text-red-500">{{ errors.password }}</p>
     </div>
 
-    <div class="flex items-center justify-between">
-      <div class="flex items-center space-x-2">
-        <Checkbox id="remember" v-model="rememberMe" />
-        <Label for="remember">Remember me</Label>
-      </div>
-
-      <Link href="/forgot-password" class="text-sm">Forgot password?</Link>
-    </div>
-
-    <Button type="submit">Sign in</Button>
+    <Button type="submit">Create account</Button>
 
     <p class="text-center text-sm">
-      Don't have an account?
-      <Link href="/signup">Sign up</Link>
+      Already have an account?
+      <Link href="#" @click.prevent="$emit('switch')">Sign in</Link>
     </p>
   </form>
 </template>
