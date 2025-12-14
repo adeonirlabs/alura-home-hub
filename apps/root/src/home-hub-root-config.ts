@@ -1,44 +1,19 @@
 import { registerApplication, start } from 'single-spa'
+import { constructApplications, constructLayoutEngine, constructRoutes } from 'single-spa-layout'
 
-registerApplication({
-  name: '@home-hub/auth',
-  app: () =>
-    import(
-      /* webpackIgnore: true */ // @ts-expect-error-next
-      '@home-hub/auth'
-    ),
-  activeWhen: (location) => location.pathname === '/',
-  customProps: {
-    domElement: document.getElementById('auth'),
+const routes = constructRoutes(document.querySelector('#single-spa-layout') as HTMLTemplateElement)
+
+const applications = constructApplications({
+  routes,
+  loadApp({ name }) {
+    return import(/* webpackIgnore: true */ name)
   },
 })
 
-registerApplication({
-  name: '@home-hub/sidebar',
-  app: () =>
-    import(
-      /* webpackIgnore: true */ // @ts-expect-error-next
-      '@home-hub/sidebar'
-    ),
-  activeWhen: (location) => location.pathname.startsWith('/dashboard'),
-  customProps: {
-    domElement: document.getElementById('sidebar'),
-  },
-})
+const layoutEngine = constructLayoutEngine({ routes, applications })
 
-registerApplication({
-  name: '@home-hub/dashboard',
-  app: () =>
-    import(
-      /* webpackIgnore: true */ // @ts-expect-error-next
-      '@home-hub/dashboard'
-    ),
-  activeWhen: (location) => location.pathname.startsWith('/dashboard'),
-  customProps: {
-    domElement: document.getElementById('content'),
-  },
-})
+applications.forEach(registerApplication)
 
-start({
-  urlRerouteOnly: true,
-})
+layoutEngine.activate()
+
+start({ urlRerouteOnly: true })
