@@ -14,7 +14,7 @@ const user = {
 
 function handleSubmit() {
   if (email.value === user.email && password.value === user.password) {
-    navigateToUrl('/')
+    navigateToUrl('/dashboard')
   } else {
     alert('Invalid credentials')
   }
