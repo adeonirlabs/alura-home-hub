@@ -3,8 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "webpack serve --port 9003",
-    "start:standalone": "webpack serve --port 9003 --env standalone",
+    "start": "webpack serve",
+    "start:standalone": "webpack serve --env standalone",
     "build": "concurrently pnpm:build:*",
     "build:webpack": "webpack --mode=production",
     "build:types": "tsc",
@@ -12,6 +12,7 @@
     "lint": "oxlint src && prettier --write 'src/**/*.vue'"
   },
   "dependencies": {
+    "@home-hub/utils": "workspace:*",
     "@vueuse/core": "14.1.0",
     "clsx": "2.1.1",
     "lucide-vue-next": "0.561.0",

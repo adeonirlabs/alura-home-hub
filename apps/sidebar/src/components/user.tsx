@@ -9,6 +9,7 @@ type MenuItem = {
   title: string
   icon: LucideIcon
   separator?: boolean
+  onClick?: () => void
 }
 
 type UserData = {
@@ -97,7 +98,7 @@ export function User({ user, items, collapsed }: UserProps) {
                 <Fragment key={item.title}>
                   {item.separator && <DropdownMenu.Separator />}
                   <div>
-                    <DropdownMenu.Item className="hover:[&_svg]:text-indigo-500">
+                    <DropdownMenu.Item className="hover:[&_svg]:text-indigo-500" onSelect={item.onClick}>
                       <item.icon className="pointer-events-none size-4 shrink-0 text-zinc-600" />
                       {item.title}
                     </DropdownMenu.Item>

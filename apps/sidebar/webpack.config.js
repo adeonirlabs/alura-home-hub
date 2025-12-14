@@ -14,7 +14,10 @@ module.exports = (webpackConfigEnv, argv) => {
   defaultConfig.module.rules = defaultConfig.module.rules.filter((rule) => !rule.test?.toString().includes('css'))
 
   return merge(defaultConfig, {
-    externals: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'single-spa-react'],
+    externals: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'single-spa-react', '@home-hub/utils'],
+    devServer: {
+      port: 9003,
+    },
     resolve: {
       alias: {
         '~': path.resolve(__dirname, 'src'),

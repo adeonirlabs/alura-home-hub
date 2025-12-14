@@ -1,18 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { navigateToUrl } from 'single-spa'
 import { z } from 'zod'
+import { authStore } from '@home-hub/utils'
 import { Button, Checkbox, Input, Label, Link } from './ui'
 
 const email = ref('')
 const password = ref('')
 const rememberMe = ref(false)
 const errors = ref<{ email?: string; password?: string }>({})
-
-const user = {
-  email: 'me@home-hub.com',
-  password: '123456',
-}
 
 const schema = z.object({
   email: z.email('Invalid email format'),
@@ -33,9 +28,9 @@ function handleSubmit() {
 
   errors.value = {}
 
-  if (email.value === user.email && password.value === user.password) {
-    navigateToUrl('/dashboard')
-  } else {
+  const success = authStore.getState().login(email.value, password.value)
+
+  if (!success) {
     alert('Invalid credentials')
   }
 }

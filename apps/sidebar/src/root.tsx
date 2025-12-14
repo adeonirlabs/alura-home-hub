@@ -1,18 +1,23 @@
+import { authStore } from '@home-hub/utils'
 import { Bell, CircleHelp, LogOut, Search, Settings, User as UserIcon } from 'lucide-react'
+import { navigateToUrl } from 'single-spa'
 import { Sidebar } from './components/sidebar'
+import { useUser } from './hooks/use-auth'
 import { useSidebar } from './hooks/use-sidebar'
 import { cn } from './lib/utils'
-
-const userData = {
-  name: 'adeonir',
-  email: 'me@example.com',
-  avatar: 'https://github.com/adeonir.png',
-}
 
 const userItems = [
   { title: 'Profile', icon: UserIcon },
   { title: 'Notifications', icon: Bell },
-  { title: 'Log out', icon: LogOut, separator: true },
+  {
+    title: 'Log out',
+    icon: LogOut,
+    separator: true,
+    onClick: () => {
+      authStore.getState().logout()
+      navigateToUrl('/')
+    },
+  },
 ]
 
 const footerItems = [
@@ -23,6 +28,17 @@ const footerItems = [
 
 export default function Root() {
   const { collapsed } = useSidebar()
+  const user = useUser()
+
+  if (!user) {
+    return null
+  }
+
+  const userData = {
+    name: user.username,
+    email: user.email,
+    avatar: user.avatar,
+  }
 
   return (
     <div

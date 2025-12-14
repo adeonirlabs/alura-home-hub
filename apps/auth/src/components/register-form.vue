@@ -1,23 +1,23 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { navigateToUrl } from 'single-spa'
 import { z } from 'zod'
+import { authStore } from '@home-hub/utils'
 import { Button, Input, Label, Link } from './ui'
 
-const name = ref('')
+const username = ref('')
 const email = ref('')
 const password = ref('')
-const errors = ref<{ name?: string; email?: string; password?: string }>({})
+const errors = ref<{ username?: string; email?: string; password?: string }>({})
 
 const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
+  username: z.string().min(2, 'Username must be at least 2 characters'),
   email: z.email('Invalid email format'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
 })
 
 function handleSubmit() {
   const result = schema.safeParse({
-    name: name.value,
+    username: username.value,
     email: email.value,
     password: password.value,
   })
@@ -25,7 +25,7 @@ function handleSubmit() {
   if (!result.success) {
     const fieldErrors = result.error.flatten().fieldErrors
     errors.value = {
-      name: fieldErrors.name?.[0],
+      username: fieldErrors.username?.[0],
       email: fieldErrors.email?.[0],
       password: fieldErrors.password?.[0],
     }
@@ -33,23 +33,30 @@ function handleSubmit() {
   }
 
   errors.value = {}
-  navigateToUrl('/dashboard')
+
+  authStore.getState().register({
+    id: crypto.randomUUID(),
+    username: username.value,
+    email: email.value,
+    password: password.value,
+    avatar: `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(username.value)}`,
+  })
 }
 </script>
 
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-6">
     <div class="space-y-2">
-      <Label for="name">Name</Label>
+      <Label for="username">Username</Label>
       <Input
-        id="name"
-        v-model="name"
+        id="username"
+        v-model="username"
         type="text"
-        placeholder="John Doe"
-        autocomplete="name"
-        :class="{ 'border-red-500': errors.name }"
+        placeholder="johndoe"
+        autocomplete="username"
+        :class="{ 'border-red-500': errors.username }"
       />
-      <p v-if="errors.name" class="-mt-1 text-xs text-red-500">{{ errors.name }}</p>
+      <p v-if="errors.username" class="-mt-1 text-xs text-red-500">{{ errors.username }}</p>
     </div>
 
     <div class="space-y-2">

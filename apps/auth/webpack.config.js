@@ -15,7 +15,10 @@ module.exports = (webpackConfigEnv, argv) => {
   defaultConfig.module.rules = defaultConfig.module.rules.filter((rule) => !rule.test?.toString().includes('css'))
 
   return merge(defaultConfig, {
-    externals: ['vue', 'single-spa-vue'],
+    externals: ['vue', 'single-spa-vue', '@home-hub/utils'],
+    devServer: {
+      port: 9002,
+    },
     resolve: {
       extensions: ['.ts', '.vue', '.js'],
       alias: {

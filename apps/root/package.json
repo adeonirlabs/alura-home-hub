@@ -3,13 +3,14 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "webpack serve --port 9000 --env isLocal",
+    "start": "webpack serve --env isLocal",
     "lint": "biome check --write",
     "build": "concurrently pnpm:build:*",
     "build:webpack": "webpack --mode=production",
     "build:types": "tsc"
   },
   "dependencies": {
+    "@home-hub/utils": "workspace:*",
     "@types/systemjs": "6.15.4",
     "@types/webpack-env": "1.18.8",
     "single-spa": "6.0.3",

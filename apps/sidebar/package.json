@@ -3,8 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "webpack serve --port 9001",
-    "start:standalone": "webpack serve --port 9001 --env standalone",
+    "start": "webpack serve",
+    "start:standalone": "webpack serve --env standalone",
     "build": "concurrently pnpm:build:*",
     "build:webpack": "webpack --mode=production",
     "build:types": "tsc",
@@ -12,6 +12,7 @@
     "lint": "biome check --write"
   },
   "dependencies": {
+    "@home-hub/utils": "workspace:*",
     "@radix-ui/react-dropdown-menu": "2.1.16",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",

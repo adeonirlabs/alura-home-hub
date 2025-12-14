@@ -1,16 +1,17 @@
 {
-	"$schema": "https://turbo.build/schema.json",
-	"tasks": {
-		"start": {
-			"persistent": true,
-			"cache": false
-		},
-		"build": {
-			"dependsOn": ["^build"],
-			"outputs": ["dist/**"]
-		},
-		"lint": {
-			"cache": false
-		}
-	}
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "start": {
+      "dependsOn": ["@home-hub/utils#build"],
+      "persistent": true,
+      "cache": false
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "lint": {
+      "cache": false
+    }
+  }
 }

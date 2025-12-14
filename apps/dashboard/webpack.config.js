@@ -15,6 +15,9 @@ module.exports = (webpackConfigEnv, argv) => {
 
   return merge(defaultConfig, {
     externals: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'single-spa-react'],
+    devServer: {
+      port: 9004,
+    },
     resolve: {
       alias: {
         '~': path.resolve(__dirname, 'src'),

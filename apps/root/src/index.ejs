@@ -22,11 +22,13 @@
           "single-spa-layout": "https://cdn.jsdelivr.net/npm/single-spa-layout@3.0.0/dist/esm/single-spa-layout.min.js",
           "single-spa-react": "https://esm.sh/single-spa-react@6.0.2",
           "single-spa-vue": "https://esm.sh/single-spa-vue@3.0.1",
-          "react": "https://esm.sh/react@19.1.0",
-          "react/jsx-runtime": "https://esm.sh/react@19.1.0/jsx-runtime",
-          "react-dom": "https://esm.sh/react-dom@19.1.0",
-          "react-dom/client": "https://esm.sh/react-dom@19.1.0/client",
-          "vue": "https://esm.sh/vue@3.5.17"
+          "react": "https://esm.sh/react@19.2.3",
+          "react/jsx-runtime": "https://esm.sh/react@19.2.3/jsx-runtime",
+          "react-dom": "https://esm.sh/react-dom@19.2.3",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
+          "vue": "https://esm.sh/vue@3.5.25",
+          "zustand": "https://esm.sh/zustand@5.0.5",
+          "zustand/vanilla": "https://esm.sh/zustand@5.0.5/vanilla"
         }
       }
     </script>
@@ -35,10 +37,10 @@
       href="https://cdn.jsdelivr.net/npm/single-spa@6.0.3/lib/es2015/esm/single-spa.min.js"
       as="module"
     />
-    <link rel="preload" href="https://esm.sh/react@19.1.0" as="module" />
+    <link rel="preload" href="https://esm.sh/react@19.2.3" as="module" />
     <link
       rel="preload"
-      href="https://esm.sh/react-dom@19.1.0/client"
+      href="https://esm.sh/react-dom@19.2.3/client"
       as="module"
     />
 
@@ -49,10 +51,11 @@
     <script type="injector-importmap">
       {
         "imports": {
-          "@home-hub/root-config": "//localhost:9000/home-hub-root-config.js",
-          "@home-hub/sidebar": "//localhost:9001/home-hub-sidebar.js",
-          "@home-hub/dashboard": "//localhost:9002/home-hub-dashboard.js",
-          "@home-hub/auth": "//localhost:9003/home-hub-auth.js"
+          "@home-hub/root-config": "//localhost:<%= root %>/home-hub-root-config.js",
+          "@home-hub/utils": "//localhost:<%= utils %>/home-hub-utils.js",
+          "@home-hub/auth": "//localhost:<%= auth %>/home-hub-auth.js",
+          "@home-hub/sidebar": "//localhost:<%= sidebar %>/home-hub-sidebar.js",
+          "@home-hub/dashboard": "//localhost:<%= dashboard %>/home-hub-dashboard.js"
         }
       }
     </script>
@@ -61,7 +64,7 @@
     <script src="https://cdn.jsdelivr.net/npm/import-map-overrides@5.1.1/dist/import-map-overrides.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@single-spa/import-map-injector@2.0.1/lib/import-map-injector.js"></script>
   </head>
-  <body>
+  <body class="h-screen overflow-hidden">
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <template id="single-spa-layout">
       <single-spa-router>

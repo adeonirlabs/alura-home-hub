@@ -30,10 +30,25 @@ Single-SPA micro-frontend architecture with shared dependencies loaded from CDN.
 
 ### Port Assignments
 
-- **Root Config** (`apps/root`): Port 9000 - orchestrates micro-frontends via import maps
-- **Sidebar** (`apps/sidebar`): Port 9001 - React micro-frontend with Tailwind CSS, Radix UI, Framer Motion
-- **Dashboard** (`apps/dashboard`): Port 9002 - React micro-frontend with Tailwind CSS
-- **Auth** (`apps/auth`): Port 9003 - Vue micro-frontend with Tailwind CSS
+| MFE | Port | Description |
+| --- | ---- | ----------- |
+| Root Config | 9000 | Orchestrates micro-frontends via import maps |
+| Utils | 9001 | Shared utilities and state management |
+| Auth | 9002 | Vue micro-frontend with Tailwind CSS |
+| Sidebar | 9003 | React micro-frontend with Tailwind CSS, Radix UI, Framer Motion |
+| Dashboard | 9004 | React micro-frontend with Tailwind CSS |
+
+Ports are defined in each MFE's `webpack.config.js`. The root config has a `PORTS` constant that maps all ports for the import map.
+
+### Utility Module (@home-hub/utils)
+
+The utility module exports shared functionality for cross-MFE communication:
+
+- **State Management**: Zustand vanilla stores (not React-specific) for framework-agnostic state
+- **Entry point**: `apps/utils/src/home-hub-utils.ts` re-exports from `./stores` and `./types`
+- **Auth Store**: `apps/utils/src/stores/auth.ts` - manages authentication state with localStorage persistence
+
+The utility module must be built before other MFEs start (configured in `turbo.json` with `dependsOn`).
 
 ### Import Maps
 
@@ -43,6 +58,14 @@ Import maps are defined in `apps/root/src/index.ejs`:
 - Local overrides injected via `isLocal` flag when running in dev mode
 - Micro-frontends registered in `apps/root/src/home-hub-root-config.ts`
 
+### Routing Architecture
+
+Routing uses `single-spa-layout` with declarative routes in `apps/root/src/index.ejs`:
+
+- Routes defined in `<template id="single-spa-layout">` as a declarative HTML template
+- The root-config (`apps/root/src/home-hub-root-config.ts`) uses `constructRoutes()`, `constructApplications()`, and `constructLayoutEngine()` from single-spa-layout
+- Authentication redirects handled via `authStore.subscribe()` - redirects to `/dashboard` when logged in, `/` when logged out
+
 ### Adding a New Micro-Frontend
 
 1. Create new app in `apps/` using Single-SPA conventions
@@ -51,6 +74,7 @@ Import maps are defined in `apps/root/src/index.ejs`:
 4. Register in `apps/root/src/home-hub-root-config.ts` with `registerApplication()`
 5. Add externals to webpack config for shared dependencies
 6. Assign the next available port (9001, 9002, 9003...)
+7. If the MFE depends on `@home-hub/utils`, it will automatically wait for utils to build (configured in `turbo.json`)
 
 ## Tooling
 
@@ -88,6 +112,7 @@ The monorepo uses different tools for React and Vue MFEs:
 - Trailing commas everywhere
 - Line width 120 characters
 - Organize imports automatically
+- Tailwind classes are auto-sorted by Biome (`useSortedClasses` rule works with `className`, `cn`, `clsx`, `cva`)
 
 ## Package Management
 

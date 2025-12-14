@@ -1,0 +1,23 @@
+export type User = {
+  id: string
+  username: string
+  email: string
+  avatar: string
+}
+
+export type RegisteredUser = User & {
+  password: string
+}
+
+export type AuthState = {
+  user: User | null
+  isAuthenticated: boolean
+}
+
+export type AuthActions = {
+  login: (email: string, password: string) => boolean
+  register: (user: RegisteredUser) => void
+  logout: () => void
+}
+
+export type AuthStore = AuthState & AuthActions
