@@ -1,6 +1,6 @@
 import { registerApplication, start } from 'single-spa'
 
-const authRoutes = ['/signin', '/signup']
+const authRoutes = ['/login']
 
 registerApplication({
   name: '@home-hub/sidebar',
