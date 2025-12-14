@@ -29,6 +29,14 @@ module.exports = (webpackConfigEnv, argv) => {
           loader: 'vue-loader',
         },
         {
+          test: /\.ts$/,
+          loader: 'ts-loader',
+          options: {
+            appendTsSuffixTo: [/\.vue$/],
+            transpileOnly: true,
+          },
+        },
+        {
           test: /\.css$/,
           use: ['style-loader', 'css-loader', 'postcss-loader'],
         },

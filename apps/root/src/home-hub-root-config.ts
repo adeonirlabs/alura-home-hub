@@ -37,7 +37,7 @@ registerApplication({
     ),
   activeWhen: authRoutes,
   customProps: {
-    domElement: document.getElementById('app'),
+    domElement: document.getElementById('auth'),
   },
 })
 
