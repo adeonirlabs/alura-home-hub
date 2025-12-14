@@ -19,7 +19,8 @@
     "single-spa": "6.0.3",
     "single-spa-vue": "3.0.1",
     "tailwind-merge": "3.4.0",
-    "vue": "3.5.25"
+    "vue": "3.5.25",
+    "zod": "4.1.13"
   },
   "devDependencies": {
     "@babel/core": "7.28.5",
