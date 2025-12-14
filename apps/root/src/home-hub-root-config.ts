@@ -1,4 +1,4 @@
-import { authStore } from '@home-hub/utils'
+import { authStore, getUserHash } from '@home-hub/utils'
 import { navigateToUrl, registerApplication, start } from 'single-spa'
 import { constructApplications, constructLayoutEngine, constructRoutes } from 'single-spa-layout'
 
@@ -16,11 +16,11 @@ const layoutEngine = constructLayoutEngine({ routes, applications })
 applications.forEach(registerApplication)
 
 function getRedirectPath(): string | null {
-  const isAuthenticated = authStore.getState().isAuthenticated
+  const { isAuthenticated, user } = authStore.getState()
   const isLoginPage = window.location.pathname === '/'
 
-  if (isLoginPage && isAuthenticated) {
-    return '/dashboard'
+  if (isLoginPage && isAuthenticated && user) {
+    return `/dashboard/${getUserHash(user.id)}`
   }
 
   if (!isLoginPage && !isAuthenticated) {

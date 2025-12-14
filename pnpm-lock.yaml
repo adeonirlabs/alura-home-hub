@@ -126,6 +126,9 @@ importers:
 
   apps/dashboard:
     dependencies:
+      '@home-hub/utils':
+        specifier: workspace:*
+        version: link:../utils
       '@types/react':
         specifier: 19.2.7
         version: 19.2.7
@@ -393,15 +396,9 @@ importers:
 
   apps/utils:
     dependencies:
-      '@types/systemjs':
-        specifier: 6.15.4
-        version: 6.15.4
-      '@types/webpack-env':
-        specifier: 1.18.8
-        version: 1.18.8
-      single-spa:
-        specifier: 6.0.3
-        version: 6.0.3
+      uuid:
+        specifier: 13.0.0
+        version: 13.0.0
       zustand:
         specifier: 5.0.9
         version: 5.0.9(@types/react@19.2.7)(react@19.2.3)
@@ -421,9 +418,9 @@ importers:
       '@babel/runtime':
         specifier: 7.28.4
         version: 7.28.4
-      concurrently:
-        specifier: 9.2.1
-        version: 9.2.1
+      '@types/uuid':
+        specifier: 11.0.0
+        version: 11.0.0
       ts-config-single-spa:
         specifier: 3.0.0
         version: 3.0.0
@@ -1972,6 +1969,10 @@ packages:
 
   '@types/systemjs@6.15.4':
     resolution: {integrity: sha512-GUosUMKBP5ZH2xvB6bqSccmjcX0Jz0SMM9i+AjefCucIQQ8Hi0yWIGLLuyuvTF6kgFJkLXxldD31DSu4R5Eq0w==}
+
+  '@types/uuid@11.0.0':
+    resolution: {integrity: sha512-HVyk8nj2m+jcFRNazzqyVKiZezyhDKrGUA3jlEcg/nZ6Ms+qHwocba1Y/AaVaznJTAM9xpdFSh+ptbNrhOGvZA==}
+    deprecated: This is a stub types definition. uuid provides its own type definitions, so you do not need this installed.
 
   '@types/web-bluetooth@0.0.21':
     resolution: {integrity: sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==}
@@ -4564,6 +4565,10 @@ packages:
     resolution: {integrity: sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==}
     engines: {node: '>= 0.4.0'}
 
+  uuid@13.0.0:
+    resolution: {integrity: sha512-XQegIaBTVUjSHliKqcnFqYypAd4S+WCYt5NIeRs6w/UAry7z8Y9j5ZwRRL4kzq9U3sD6v+85er9FvkEaBpji2w==}
+    hasBin: true
+
   uuid@8.3.2:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
     hasBin: true
@@ -6306,6 +6311,10 @@ snapshots:
       '@types/node': 24.10.2
 
   '@types/systemjs@6.15.4': {}
+
+  '@types/uuid@11.0.0':
+    dependencies:
+      uuid: 13.0.0
 
   '@types/web-bluetooth@0.0.21': {}
 
@@ -8949,6 +8958,8 @@ snapshots:
   utila@0.4.0: {}
 
   utils-merge@1.0.1: {}
+
+  uuid@13.0.0: {}
 
   uuid@8.3.2: {}
 

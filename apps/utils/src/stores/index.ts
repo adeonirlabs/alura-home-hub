@@ -1,1 +1,1 @@
-export { authStore } from './auth'
+export { authStore, getUserHash } from './auth'

@@ -11,12 +11,13 @@
     }
   },
   "scripts": {
-    "start": "webpack serve",
+    "start": "unbuild --watch",
     "build": "unbuild",
     "build:webpack": "webpack --mode=production",
     "lint": "biome check --write"
   },
   "dependencies": {
+    "uuid": "13.0.0",
     "zustand": "5.0.9"
   },
   "devDependencies": {
@@ -25,6 +26,7 @@
     "@babel/preset-env": "7.28.5",
     "@babel/preset-typescript": "7.28.5",
     "@babel/runtime": "7.28.4",
+    "@types/uuid": "11.0.0",
     "ts-config-single-spa": "3.0.0",
     "typescript": "5.9.3",
     "unbuild": "3.6.1",

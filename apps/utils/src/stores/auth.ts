@@ -5,13 +5,17 @@ const STORAGE_KEY = 'home-hub:auth'
 
 const initialUsers: RegisteredUser[] = [
   {
-    id: '1',
+    id: '019b1e8d-5cb9-711f-9702-7e80d64dc8d5',
     username: 'adeonir',
     email: 'me@adeonir.dev',
     password: '123456',
     avatar: 'https://github.com/adeonir.png',
   },
 ]
+
+export function getUserHash(userId: string): string {
+  return userId.split('-')[0]
+}
 
 function loadState(): AuthState | null {
   try {
