@@ -131,25 +131,39 @@ export function ProfileForm() {
 
       <div className="space-y-2">
         <Label htmlFor="avatar">Avatar URL</Label>
-        <Input
-          id="avatar"
-          type="url"
-          value={formData.avatar}
-          onChange={handleChange('avatar')}
-          placeholder="https://example.com/avatar.png"
-        />
-        {errors.avatar && <p className="text-red-500 text-sm">{errors.avatar}</p>}
+        <div className="flex items-start gap-3">
+          <div className="flex-1 space-y-2">
+            <Input
+              id="avatar"
+              type="url"
+              value={formData.avatar}
+              onChange={handleChange('avatar')}
+              placeholder="https://example.com/avatar.png"
+            />
+            {errors.avatar && <p className="text-red-500 text-sm">{errors.avatar}</p>}
+          </div>
+          {formData.avatar && !errors.avatar && (
+            <img
+              src={formData.avatar}
+              alt="Avatar preview"
+              className="size-10 shrink-0 rounded-md border border-zinc-300 object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none'
+              }}
+            />
+          )}
+        </div>
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex justify-between gap-3">
         <Button
           type="button"
           onClick={() => user && navigateToUrl(`/dashboard/${getUserHash(user.id)}`)}
-          className="bg-zinc-200 text-zinc-900 hover:bg-zinc-300"
+          className="w-44 bg-zinc-200 text-zinc-900 hover:bg-zinc-300"
         >
           Cancel
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" className="w-44" disabled={isSubmitting}>
           {isSubmitting ? 'Saving...' : 'Save Changes'}
         </Button>
       </div>
