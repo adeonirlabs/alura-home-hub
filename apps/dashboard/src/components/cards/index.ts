@@ -1,4 +1,3 @@
-export { HeroCard } from './hero'
 export { LampsCard } from './lamps'
 export { MembersCard } from './members'
 export { ResourcesCard } from './resources'

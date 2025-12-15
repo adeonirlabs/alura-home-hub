@@ -43,8 +43,11 @@ export default function Root() {
     return null
   }
 
+  const fullName = user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : null
+  const displayName = fullName ?? user.username
+
   const userData = {
-    name: user.username,
+    name: displayName,
     email: user.email,
     avatar: user.avatar,
   }
