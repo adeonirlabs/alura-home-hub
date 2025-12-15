@@ -4,6 +4,7 @@
     "jsx": "react-jsx",
     "declarationDir": "dist",
     "moduleResolution": "bundler",
+    "skipLibCheck": true,
     "paths": {
       "~/*": ["./src/*"]
     }
