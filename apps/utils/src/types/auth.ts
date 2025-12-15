@@ -18,9 +18,14 @@ export type AuthState = {
   isAuthenticated: boolean
 }
 
+export type SessionCookie = {
+  userId: string
+  email: string
+}
+
 export type AuthActions = {
   login: (email: string, password: string) => boolean
-  register: (user: RegisteredUser) => void
+  register: (user: RegisteredUser) => boolean
   logout: () => void
   updateProfile: (updates: Partial<User>) => void
 }

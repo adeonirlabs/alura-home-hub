@@ -12,7 +12,7 @@ module.exports = (webpackConfigEnv, argv) => {
   })
 
   return merge(defaultConfig, {
-    externals: ['uuid', 'zustand', 'zustand/vanilla'],
+    externals: ['universal-cookie', 'uuid', 'zustand', 'zustand/vanilla'],
     devServer: {
       port: 9001,
     },

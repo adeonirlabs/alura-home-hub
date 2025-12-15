@@ -34,13 +34,17 @@ function handleSubmit() {
 
   errors.value = {}
 
-  authStore.getState().register({
+  const success = authStore.getState().register({
     id: crypto.randomUUID(),
     username: username.value,
     email: email.value,
     password: password.value,
     avatar: `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(username.value)}`,
   })
+
+  if (!success) {
+    errors.value = { email: 'Email already registered' }
+  }
 }
 </script>
 

@@ -1,50 +1,43 @@
 import { createStore } from 'zustand/vanilla'
-import type { AuthState, AuthStore, RegisteredUser } from '~/types'
-
-const STORAGE_KEY = 'home-hub:auth'
-
-const initialUsers: RegisteredUser[] = [
-  {
-    id: '019b1e8d-5cb9-711f-9702-7e80d64dc8d5',
-    username: 'adeonir',
-    email: 'me@adeonir.dev',
-    password: '123456',
-    avatar: 'https://github.com/adeonir.png',
-    firstName: 'Adeonir',
-    lastName: 'Kohl',
-    bio: 'Frontend developer passionate about micro-frontends',
-    phone: '+55 47 99999-9999',
-  },
-]
+import type { AuthStore, RegisteredUser, User } from '~/types'
+import {
+  addUser,
+  clearSession,
+  findUserByCredentials,
+  findUserById,
+  getSession,
+  saveSession,
+  updateUser,
+  userExists,
+} from '~/utils'
 
 export function getUserHash(userId: string): string {
   return userId.split('-')[0]
 }
 
-function loadState(): AuthState | null {
-  try {
-    const data = localStorage.getItem(STORAGE_KEY)
-    return data ? JSON.parse(data) : null
-  } catch {
-    return null
-  }
+function getUserFromSession(): User | null {
+  const session = getSession()
+  if (!session) return null
+
+  const found = findUserById(session.userId, session.email)
+  if (!found) return null
+
+  const { password: _, ...user } = found
+  return user
 }
 
-function saveState(state: AuthState) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-}
-
-const persistedState = loadState()
+const persistedUser = getUserFromSession()
 
 export const authStore = createStore<AuthStore>()((set) => ({
-  user: persistedState?.user ?? null,
-  isAuthenticated: persistedState?.isAuthenticated ?? false,
+  user: persistedUser,
+  isAuthenticated: !!persistedUser,
 
   login: (email: string, password: string) => {
-    const found = initialUsers.find((u) => u.email === email && u.password === password)
+    const found = findUserByCredentials(email, password)
 
     if (found) {
       const { password: _, ...user } = found
+      saveSession(user.id, user.email)
       set({ user, isAuthenticated: true })
       return true
     }
@@ -53,19 +46,24 @@ export const authStore = createStore<AuthStore>()((set) => ({
   },
 
   register: (newUser: RegisteredUser) => {
+    if (userExists(newUser.email)) return false
+
     const { password: _, ...user } = newUser
-    initialUsers.push(newUser)
+    addUser(newUser)
+    saveSession(user.id, user.email)
     set({ user, isAuthenticated: true })
+    return true
   },
 
-  logout: () => set({ user: null, isAuthenticated: false }),
+  logout: () => {
+    clearSession()
+    set({ user: null, isAuthenticated: false })
+  },
 
   updateProfile: (updates) =>
-    set((state) => ({
-      user: state.user ? { ...state.user, ...updates } : null,
-    })),
+    set((state) => {
+      if (!state.user) return { user: null }
+      updateUser(state.user.id, updates)
+      return { user: { ...state.user, ...updates } }
+    }),
 }))
-
-authStore.subscribe((state) => {
-  saveState({ user: state.user, isAuthenticated: state.isAuthenticated })
-})

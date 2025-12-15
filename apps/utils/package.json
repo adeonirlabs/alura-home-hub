@@ -16,6 +16,7 @@
     "lint": "biome check --write"
   },
   "dependencies": {
+    "universal-cookie": "8.0.1",
     "uuid": "13.0.0",
     "zustand": "5.0.9"
   },
