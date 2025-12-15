@@ -1,9 +1,9 @@
-import { authStore, getUserHash } from '@home-hub/utils'
+import { authStore } from '@home-hub/utils'
 import { useCallback, useMemo, useState } from 'react'
-import { navigateToUrl } from 'single-spa'
 import { z } from 'zod'
 import { Button, Input, Label, Textarea } from '~/components/ui'
 import { useUser } from '~/hooks/use-auth'
+import { useNavigation } from '~/hooks/use-navigation'
 
 const profileSchema = z.object({
   firstName: z.string().min(2, 'First name must be at least 2 characters'),
@@ -21,6 +21,7 @@ type FormErrors = Partial<Record<keyof ProfileFormData, string>>
 
 export function ProfileForm() {
   const user = useUser()
+  const { goToDashboard } = useNavigation()
 
   const initialData = useMemo<ProfileFormData>(
     () => ({
@@ -74,7 +75,7 @@ export function ProfileForm() {
     }
 
     authStore.getState().updateProfile(updates)
-    navigateToUrl(`/dashboard/${getUserHash(user.id)}`)
+    goToDashboard()
   }
 
   return (
@@ -156,11 +157,7 @@ export function ProfileForm() {
       </div>
 
       <div className="flex justify-between gap-3">
-        <Button
-          type="button"
-          onClick={() => user && navigateToUrl(`/dashboard/${getUserHash(user.id)}`)}
-          className="w-44 bg-zinc-200 text-zinc-900 hover:bg-zinc-300"
-        >
+        <Button type="button" onClick={goToDashboard} className="w-44 bg-zinc-200 text-zinc-900 hover:bg-zinc-300">
           Cancel
         </Button>
         <Button type="submit" className="w-44" disabled={isSubmitting}>

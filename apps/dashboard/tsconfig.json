@@ -4,6 +4,8 @@
     "jsx": "react-jsx",
     "declarationDir": "dist",
     "moduleResolution": "bundler",
+    "strictNullChecks": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "paths": {
       "~/*": ["./src/*"]
     }
