@@ -1,4 +1,4 @@
-import { authStore } from '@home-hub/utils'
+import { authStore, getUserHash } from '@home-hub/utils'
 import { Bell, CircleHelp, LogOut, Search, Settings, User as UserIcon } from 'lucide-react'
 import { navigateToUrl } from 'single-spa'
 import { Sidebar } from './components/sidebar'
@@ -7,7 +7,16 @@ import { useSidebar } from './hooks/use-sidebar'
 import { cn } from './lib/utils'
 
 const userItems = [
-  { title: 'Profile', icon: UserIcon },
+  {
+    title: 'Profile',
+    icon: UserIcon,
+    onClick: () => {
+      const user = authStore.getState().user
+      if (user) {
+        navigateToUrl(`/dashboard/${getUserHash(user.id)}/profile`)
+      }
+    },
+  },
   { title: 'Notifications', icon: Bell },
   {
     title: 'Log out',

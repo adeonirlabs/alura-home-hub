@@ -3,6 +3,10 @@ export type User = {
   username: string
   email: string
   avatar: string
+  firstName?: string
+  lastName?: string
+  bio?: string
+  phone?: string
 }
 
 export type RegisteredUser = User & {
@@ -18,6 +22,7 @@ export type AuthActions = {
   login: (email: string, password: string) => boolean
   register: (user: RegisteredUser) => void
   logout: () => void
+  updateProfile: (updates: Partial<User>) => void
 }
 
 export type AuthStore = AuthState & AuthActions

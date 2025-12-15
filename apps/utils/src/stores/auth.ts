@@ -10,6 +10,10 @@ const initialUsers: RegisteredUser[] = [
     email: 'me@adeonir.dev',
     password: '123456',
     avatar: 'https://github.com/adeonir.png',
+    firstName: 'Adeonir',
+    lastName: 'Kohl',
+    bio: 'Frontend developer passionate about micro-frontends',
+    phone: '+55 47 99999-9999',
   },
 ]
 
@@ -55,6 +59,11 @@ export const authStore = createStore<AuthStore>()((set) => ({
   },
 
   logout: () => set({ user: null, isAuthenticated: false }),
+
+  updateProfile: (updates) =>
+    set((state) => ({
+      user: state.user ? { ...state.user, ...updates } : null,
+    })),
 }))
 
 authStore.subscribe((state) => {
