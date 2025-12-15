@@ -3,8 +3,8 @@ import { cn } from '~/lib/utils'
 
 type MenuItem = {
   title: string
-  url: string
   icon: LucideIcon
+  onClick: () => void
 }
 
 type FooterProps = {
@@ -16,11 +16,12 @@ export function Footer({ items, collapsed }: FooterProps) {
   return (
     <nav className="flex flex-col">
       {items.map((item) => (
-        <a
-          key={item.title}
-          href={item.url}
+        <button
+          key={`footer-${item.title}`}
+          type="button"
+          onClick={item.onClick}
           className={cn(
-            'flex items-center rounded-md transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
+            'flex cursor-pointer items-center rounded-md transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
             collapsed ? 'my-0.5 size-8 justify-center' : 'h-9 gap-2 px-2',
           )}
         >
@@ -33,7 +34,7 @@ export function Footer({ items, collapsed }: FooterProps) {
           >
             {item.title}
           </span>
-        </a>
+        </button>
       ))}
     </nav>
   )

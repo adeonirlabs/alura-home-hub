@@ -95,7 +95,7 @@ export function User({ user, items, collapsed }: UserProps) {
 
             <div className="flex flex-col pt-1">
               {items.map((item) => (
-                <Fragment key={item.title}>
+                <Fragment key={`user-${item.title}`}>
                   {item.separator && <DropdownMenu.Separator />}
                   <div>
                     <DropdownMenu.Item className="hover:[&_svg]:text-indigo-500" onSelect={item.onClick}>

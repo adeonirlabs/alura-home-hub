@@ -1,23 +1,48 @@
 import { authStore, getUserHash } from '@home-hub/utils'
-import { Bell, CircleHelp, LogOut, Search, Settings, User as UserIcon } from 'lucide-react'
+import {
+  Bell,
+  CircleHelp,
+  LayoutPanelTop,
+  Lock,
+  LogOut,
+  Search,
+  Settings,
+  User as UserIcon,
+  WifiCog,
+} from 'lucide-react'
 import { navigateToUrl } from 'single-spa'
-import { Sidebar } from './components/sidebar'
-import { useUser } from './hooks/use-auth'
-import { useSidebar } from './hooks/use-sidebar'
-import { cn } from './lib/utils'
+import { Footer } from '~/components/footer'
+import { Header } from '~/components/header'
+import { Navigation } from '~/components/navigation'
+import { User } from '~/components/user'
+import { useUser } from '~/hooks/use-auth'
+import { useSidebar } from '~/hooks/use-sidebar'
+import { cn } from '~/lib/utils'
+
+function navigateTo(path = '') {
+  const user = authStore.getState().user
+  if (user) {
+    navigateToUrl(`/dashboard/${getUserHash(user.id)}${path}`)
+  }
+}
+
+const noop = () => {}
+
+const navItems = [
+  { title: 'General', icon: LayoutPanelTop, onClick: () => navigateTo() },
+  { title: 'Devices', icon: WifiCog, onClick: noop },
+  { title: 'Security', icon: Lock, onClick: noop },
+]
+
+const footerItems = [
+  { title: 'Settings', icon: Settings, onClick: noop },
+  { title: 'Get Help', icon: CircleHelp, onClick: noop },
+  { title: 'Search', icon: Search, onClick: noop },
+]
 
 const userItems = [
-  {
-    title: 'Profile',
-    icon: UserIcon,
-    onClick: () => {
-      const user = authStore.getState().user
-      if (user) {
-        navigateToUrl(`/dashboard/${getUserHash(user.id)}/profile`)
-      }
-    },
-  },
-  { title: 'Notifications', icon: Bell },
+  { title: 'Profile', icon: UserIcon, onClick: () => navigateTo('/profile') },
+  { title: 'Notifications', icon: Bell, onClick: noop },
   {
     title: 'Log out',
     icon: LogOut,
@@ -29,14 +54,8 @@ const userItems = [
   },
 ]
 
-const footerItems = [
-  { title: 'Settings', url: '#', icon: Settings },
-  { title: 'Get Help', url: '#', icon: CircleHelp },
-  { title: 'Search', url: '#', icon: Search },
-]
-
 export default function Root() {
-  const { collapsed } = useSidebar()
+  const { collapsed, toggle } = useSidebar()
   const user = useUser()
 
   if (!user) {
@@ -59,7 +78,15 @@ export default function Root() {
         collapsed ? 'w-16' : 'w-64',
       )}
     >
-      <Sidebar user={userData} userItems={userItems} footerItems={footerItems} />
+      <Header collapsed={collapsed} onToggle={toggle} />
+      <Navigation items={navItems} collapsed={collapsed} />
+
+      <div className="flex-1" />
+
+      <div className="space-y-2 p-4">
+        <Footer items={footerItems} collapsed={collapsed} />
+        <User user={userData} items={userItems} collapsed={collapsed} />
+      </div>
     </div>
   )
 }
