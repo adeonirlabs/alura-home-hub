@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { authStore } from '@home-hub/utils'
+import { authStore, toast } from '@home-hub/utils'
 import { Button, Checkbox, Input, Label, Link } from './ui'
 
 const email = ref('')
@@ -30,8 +30,10 @@ function handleSubmit() {
 
   const success = authStore.getState().login(email.value, password.value)
 
-  if (!success) {
-    alert('Invalid credentials')
+  if (success) {
+    toast.success('Welcome back!')
+  } else {
+    toast.error('Invalid credentials')
   }
 }
 </script>

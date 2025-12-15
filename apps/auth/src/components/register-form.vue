@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import { authStore } from '@home-hub/utils'
+import { authStore, toast } from '@home-hub/utils'
 import { Button, Input, Label, Link } from './ui'
 
 const username = ref('')
@@ -42,8 +42,10 @@ function handleSubmit() {
     avatar: `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(username.value)}`,
   })
 
-  if (!success) {
-    errors.value = { email: 'Email already registered' }
+  if (success) {
+    toast.success('Account created successfully!')
+  } else {
+    toast.error('Email already registered')
   }
 }
 </script>

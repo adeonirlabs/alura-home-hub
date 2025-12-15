@@ -1,4 +1,4 @@
-import { authStore } from '@home-hub/utils'
+import { authStore, toast } from '@home-hub/utils'
 import { useCallback, useMemo, useState } from 'react'
 import { z } from 'zod'
 import { Button, Input, Label, Textarea } from '~/components/ui'
@@ -75,6 +75,7 @@ export function ProfileForm() {
     }
 
     authStore.getState().updateProfile(updates)
+    toast.success('Profile updated successfully!')
     goToDashboard()
   }
 

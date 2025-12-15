@@ -1,4 +1,4 @@
-import { authStore, getUserHash } from '@home-hub/utils'
+import { authStore, getUserHash, toast } from '@home-hub/utils'
 import {
   Bell,
   CircleHelp,
@@ -49,6 +49,7 @@ const userItems = [
     separator: true,
     onClick: () => {
       authStore.getState().logout()
+      toast.success('See you soon!')
       navigateToUrl('/')
     },
   },
