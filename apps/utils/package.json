@@ -11,8 +11,12 @@
     }
   },
   "scripts": {
-    "start": "webpack serve",
-    "build": "webpack --mode=production",
+    "start": "concurrently pnpm:start:*",
+    "start:webpack": "webpack serve",
+    "start:types": "tsc --emitDeclarationOnly --watch --preserveWatchOutput",
+    "build": "concurrently pnpm:build:*",
+    "build:webpack": "webpack --mode=production",
+    "build:types": "tsc --emitDeclarationOnly",
     "lint": "biome check --write"
   },
   "dependencies": {
@@ -21,6 +25,7 @@
     "zustand": "5.0.9"
   },
   "devDependencies": {
+    "concurrently": "9.2.1",
     "@babel/core": "7.28.5",
     "@babel/plugin-transform-runtime": "7.28.5",
     "@babel/preset-env": "7.28.5",
