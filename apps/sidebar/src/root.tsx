@@ -30,7 +30,7 @@ const noop = () => {}
 
 const navItems = [
   { title: 'General', icon: LayoutPanelTop, onClick: () => navigateTo() },
-  { title: 'Devices', icon: WifiCog, onClick: noop },
+  { title: 'Devices', icon: WifiCog, onClick: () => navigateTo('/devices') },
   { title: 'Security', icon: Lock, onClick: noop },
 ]
 
