@@ -8,6 +8,7 @@ const PORTS = {
   auth: 9002,
   sidebar: 9003,
   dashboard: 9004,
+  toastCenter: 9005,
 }
 
 module.exports = (webpackConfigEnv, argv) => {

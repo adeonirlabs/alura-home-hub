@@ -1,0 +1,16 @@
+{
+  "extends": "ts-config-single-spa",
+  "compilerOptions": {
+    "target": "ES2015",
+    "jsx": "react-jsx",
+    "declarationDir": "dist",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "paths": {
+      "~/*": ["./src/*"]
+    }
+  },
+  "files": ["src/home-hub-toast-center.tsx"],
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.test*"]
+}

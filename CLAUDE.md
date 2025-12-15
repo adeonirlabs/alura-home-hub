@@ -37,8 +37,14 @@ Single-SPA micro-frontend architecture with shared dependencies loaded from CDN.
 | Auth | 9002 | Vue micro-frontend with Tailwind CSS |
 | Sidebar | 9003 | React micro-frontend with Tailwind CSS, Radix UI, Framer Motion |
 | Dashboard | 9004 | React micro-frontend with Tailwind CSS |
+| Toast Center | 9005 | React parcel for toast notifications (Sonner) |
 
 Ports are defined in each MFE's `webpack.config.js`. The root config has a `PORTS` constant that maps all ports for the import map.
+
+### Directory Structure
+
+- `apps/` - Full micro-frontend applications (auth, sidebar, dashboard, utils, root)
+- `parcels/` - Single-SPA parcels (toast-center) - globally mounted components
 
 ### Utility Module (@home-hub/utils)
 
@@ -47,6 +53,7 @@ The utility module exports shared functionality for cross-MFE communication:
 - **State Management**: Zustand vanilla stores (not React-specific) for framework-agnostic state
 - **Entry point**: `apps/utils/src/home-hub-utils.ts` re-exports from `./stores` and `./types`
 - **Auth Store**: `apps/utils/src/stores/auth.ts` - manages authentication state with localStorage persistence
+- **Toast Store**: `apps/utils/src/stores/toast.ts` - manages toast notifications with ergonomic API (`toast.success()`, `toast.error()`, etc.)
 
 The utility module must be built before other MFEs start (configured in `turbo.json` with `dependsOn`).
 

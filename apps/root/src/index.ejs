@@ -56,7 +56,8 @@
           "@home-hub/utils": "//localhost:<%= utils %>/home-hub-utils.js",
           "@home-hub/auth": "//localhost:<%= auth %>/home-hub-auth.js",
           "@home-hub/sidebar": "//localhost:<%= sidebar %>/home-hub-sidebar.js",
-          "@home-hub/dashboard": "//localhost:<%= dashboard %>/home-hub-dashboard.js"
+          "@home-hub/dashboard": "//localhost:<%= dashboard %>/home-hub-dashboard.js",
+          "@home-hub/toast-center": "//localhost:<%= toastCenter %>/home-hub-toast-center.js"
         }
       }
     </script>
@@ -69,6 +70,7 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <template id="single-spa-layout">
       <single-spa-router>
+        <application name="@home-hub/toast-center"></application>
         <route path="/" exact>
           <application name="@home-hub/auth"></application>
         </route>
