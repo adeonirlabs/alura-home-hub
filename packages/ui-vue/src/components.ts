@@ -59,6 +59,13 @@ export const UiLabel: StencilVueComponent<JSX.UiLabel> = /*@__PURE__*/ defineCon
 ]);
 
 
+export const UiLink: StencilVueComponent<JSX.UiLink> = /*@__PURE__*/ defineContainer<JSX.UiLink>('ui-link', undefined, [
+  'href',
+  'target',
+  'class'
+]);
+
+
 export const UiTextarea: StencilVueComponent<JSX.UiTextarea> = /*@__PURE__*/ defineContainer<JSX.UiTextarea>('ui-textarea', undefined, [
   'value',
   'placeholder',

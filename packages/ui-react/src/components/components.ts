@@ -12,6 +12,7 @@ import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } fr
 import { UiCheckbox as UiCheckboxElement, defineCustomElement as defineUiCheckbox } from "@home-hub/ui/dist/components/ui-checkbox.js";
 import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
 import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from "@home-hub/ui/dist/components/ui-label.js";
+import { UiLink as UiLinkElement, defineCustomElement as defineUiLink } from "@home-hub/ui/dist/components/ui-link.js";
 import { UiTextarea as UiTextareaElement, defineCustomElement as defineUiTextarea } from "@home-hub/ui/dist/components/ui-textarea.js";
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
@@ -67,6 +68,17 @@ export const UiLabel: StencilReactComponent<UiLabelElement, UiLabelEvents> = /*@
     react: React,
     events: {} as UiLabelEvents,
     defineCustomElement: defineUiLabel
+});
+
+export type UiLinkEvents = NonNullable<unknown>;
+
+export const UiLink: StencilReactComponent<UiLinkElement, UiLinkEvents> = /*@__PURE__*/ createComponent<UiLinkElement, UiLinkEvents>({
+    tagName: 'ui-link',
+    elementClass: UiLinkElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiLinkEvents,
+    defineCustomElement: defineUiLink
 });
 
 export type UiTextareaEvents = {

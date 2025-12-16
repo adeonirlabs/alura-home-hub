@@ -65,6 +65,14 @@ export namespace Components {
         "class": string;
         "htmlFor"?: string;
     }
+    interface UiLink {
+        "class": string;
+        "href"?: string;
+        /**
+          * @default '_self'
+         */
+        "target"?: '_blank' | '_self' | '_parent' | '_top';
+    }
     interface UiTextarea {
         "class": string;
         /**
@@ -157,6 +165,12 @@ declare global {
         prototype: HTMLUiLabelElement;
         new (): HTMLUiLabelElement;
     };
+    interface HTMLUiLinkElement extends Components.UiLink, HTMLStencilElement {
+    }
+    var HTMLUiLinkElement: {
+        prototype: HTMLUiLinkElement;
+        new (): HTMLUiLinkElement;
+    };
     interface HTMLUiTextareaElementEventMap {
         "uiInput": string;
         "uiChange": string;
@@ -181,6 +195,7 @@ declare global {
         "ui-checkbox": HTMLUiCheckboxElement;
         "ui-input": HTMLUiInputElement;
         "ui-label": HTMLUiLabelElement;
+        "ui-link": HTMLUiLinkElement;
         "ui-textarea": HTMLUiTextareaElement;
     }
 }
@@ -249,6 +264,14 @@ declare namespace LocalJSX {
         "class"?: string;
         "htmlFor"?: string;
     }
+    interface UiLink {
+        "class"?: string;
+        "href"?: string;
+        /**
+          * @default '_self'
+         */
+        "target"?: '_blank' | '_self' | '_parent' | '_top';
+    }
     interface UiTextarea {
         "class"?: string;
         /**
@@ -272,6 +295,7 @@ declare namespace LocalJSX {
         "ui-checkbox": UiCheckbox;
         "ui-input": UiInput;
         "ui-label": UiLabel;
+        "ui-link": UiLink;
         "ui-textarea": UiTextarea;
     }
 }
@@ -283,6 +307,7 @@ declare module "@stencil/core" {
             "ui-checkbox": LocalJSX.UiCheckbox & JSXBase.HTMLAttributes<HTMLUiCheckboxElement>;
             "ui-input": LocalJSX.UiInput & JSXBase.HTMLAttributes<HTMLUiInputElement>;
             "ui-label": LocalJSX.UiLabel & JSXBase.HTMLAttributes<HTMLUiLabelElement>;
+            "ui-link": LocalJSX.UiLink & JSXBase.HTMLAttributes<HTMLUiLinkElement>;
             "ui-textarea": LocalJSX.UiTextarea & JSXBase.HTMLAttributes<HTMLUiTextareaElement>;
         }
     }
