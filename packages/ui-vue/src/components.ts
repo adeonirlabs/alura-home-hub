@@ -39,3 +39,9 @@ export const UiInput: StencilVueComponent<JSX.UiInput> = /*@__PURE__*/ defineCon
   'uiBlur'
 ]);
 
+
+export const UiLabel: StencilVueComponent<JSX.UiLabel> = /*@__PURE__*/ defineContainer<JSX.UiLabel>('ui-label', undefined, [
+  'htmlFor',
+  'class'
+]);
+

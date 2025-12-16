@@ -44,6 +44,10 @@ export namespace Components {
         "type": 'text' | 'email' | 'password' | 'tel' | 'url';
         "value"?: string;
     }
+    interface UiLabel {
+        "class": string;
+        "htmlFor"?: string;
+    }
 }
 export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -90,9 +94,16 @@ declare global {
         prototype: HTMLUiInputElement;
         new (): HTMLUiInputElement;
     };
+    interface HTMLUiLabelElement extends Components.UiLabel, HTMLStencilElement {
+    }
+    var HTMLUiLabelElement: {
+        prototype: HTMLUiLabelElement;
+        new (): HTMLUiLabelElement;
+    };
     interface HTMLElementTagNameMap {
         "ui-button": HTMLUiButtonElement;
         "ui-input": HTMLUiInputElement;
+        "ui-label": HTMLUiLabelElement;
     }
 }
 declare namespace LocalJSX {
@@ -138,9 +149,14 @@ declare namespace LocalJSX {
         "type"?: 'text' | 'email' | 'password' | 'tel' | 'url';
         "value"?: string;
     }
+    interface UiLabel {
+        "class"?: string;
+        "htmlFor"?: string;
+    }
     interface IntrinsicElements {
         "ui-button": UiButton;
         "ui-input": UiInput;
+        "ui-label": UiLabel;
     }
 }
 export { LocalJSX as JSX };
@@ -149,6 +165,7 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "ui-button": LocalJSX.UiButton & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
             "ui-input": LocalJSX.UiInput & JSXBase.HTMLAttributes<HTMLUiInputElement>;
+            "ui-label": LocalJSX.UiLabel & JSXBase.HTMLAttributes<HTMLUiLabelElement>;
         }
     }
 }

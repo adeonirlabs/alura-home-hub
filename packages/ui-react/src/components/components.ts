@@ -10,6 +10,7 @@
 import { type UiButtonCustomEvent, type UiInputCustomEvent } from "@home-hub/ui";
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from "@home-hub/ui/dist/components/ui-button.js";
 import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
+import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from "@home-hub/ui/dist/components/ui-label.js";
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
@@ -42,4 +43,15 @@ export const UiInput: StencilReactComponent<UiInputElement, UiInputEvents> = /*@
         onUiBlur: 'uiBlur'
     } as UiInputEvents,
     defineCustomElement: defineUiInput
+});
+
+export type UiLabelEvents = NonNullable<unknown>;
+
+export const UiLabel: StencilReactComponent<UiLabelElement, UiLabelEvents> = /*@__PURE__*/ createComponent<UiLabelElement, UiLabelEvents>({
+    tagName: 'ui-label',
+    elementClass: UiLabelElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiLabelEvents,
+    defineCustomElement: defineUiLabel
 });
