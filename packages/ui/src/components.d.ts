@@ -29,6 +29,18 @@ export namespace Components {
          */
         "variant": 'primary' | 'secondary' | 'outline' | 'ghost';
     }
+    interface UiCard {
+        "class"?: string;
+    }
+    interface UiCardContent {
+        "class"?: string;
+    }
+    interface UiCardFooter {
+        "class"?: string;
+    }
+    interface UiCardHeader {
+        "class"?: string;
+    }
     interface UiCheckbox {
         /**
           * @default false
@@ -123,6 +135,30 @@ declare global {
         prototype: HTMLUiButtonElement;
         new (): HTMLUiButtonElement;
     };
+    interface HTMLUiCardElement extends Components.UiCard, HTMLStencilElement {
+    }
+    var HTMLUiCardElement: {
+        prototype: HTMLUiCardElement;
+        new (): HTMLUiCardElement;
+    };
+    interface HTMLUiCardContentElement extends Components.UiCardContent, HTMLStencilElement {
+    }
+    var HTMLUiCardContentElement: {
+        prototype: HTMLUiCardContentElement;
+        new (): HTMLUiCardContentElement;
+    };
+    interface HTMLUiCardFooterElement extends Components.UiCardFooter, HTMLStencilElement {
+    }
+    var HTMLUiCardFooterElement: {
+        prototype: HTMLUiCardFooterElement;
+        new (): HTMLUiCardFooterElement;
+    };
+    interface HTMLUiCardHeaderElement extends Components.UiCardHeader, HTMLStencilElement {
+    }
+    var HTMLUiCardHeaderElement: {
+        prototype: HTMLUiCardHeaderElement;
+        new (): HTMLUiCardHeaderElement;
+    };
     interface HTMLUiCheckboxElementEventMap {
         "uiChange": boolean;
     }
@@ -192,6 +228,10 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "ui-button": HTMLUiButtonElement;
+        "ui-card": HTMLUiCardElement;
+        "ui-card-content": HTMLUiCardContentElement;
+        "ui-card-footer": HTMLUiCardFooterElement;
+        "ui-card-header": HTMLUiCardHeaderElement;
         "ui-checkbox": HTMLUiCheckboxElement;
         "ui-input": HTMLUiInputElement;
         "ui-label": HTMLUiLabelElement;
@@ -223,6 +263,18 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "variant"?: 'primary' | 'secondary' | 'outline' | 'ghost';
+    }
+    interface UiCard {
+        "class"?: string;
+    }
+    interface UiCardContent {
+        "class"?: string;
+    }
+    interface UiCardFooter {
+        "class"?: string;
+    }
+    interface UiCardHeader {
+        "class"?: string;
     }
     interface UiCheckbox {
         /**
@@ -292,6 +344,10 @@ declare namespace LocalJSX {
     }
     interface IntrinsicElements {
         "ui-button": UiButton;
+        "ui-card": UiCard;
+        "ui-card-content": UiCardContent;
+        "ui-card-footer": UiCardFooter;
+        "ui-card-header": UiCardHeader;
         "ui-checkbox": UiCheckbox;
         "ui-input": UiInput;
         "ui-label": UiLabel;
@@ -304,6 +360,10 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "ui-button": LocalJSX.UiButton & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
+            "ui-card": LocalJSX.UiCard & JSXBase.HTMLAttributes<HTMLUiCardElement>;
+            "ui-card-content": LocalJSX.UiCardContent & JSXBase.HTMLAttributes<HTMLUiCardContentElement>;
+            "ui-card-footer": LocalJSX.UiCardFooter & JSXBase.HTMLAttributes<HTMLUiCardFooterElement>;
+            "ui-card-header": LocalJSX.UiCardHeader & JSXBase.HTMLAttributes<HTMLUiCardHeaderElement>;
             "ui-checkbox": LocalJSX.UiCheckbox & JSXBase.HTMLAttributes<HTMLUiCheckboxElement>;
             "ui-input": LocalJSX.UiInput & JSXBase.HTMLAttributes<HTMLUiInputElement>;
             "ui-label": LocalJSX.UiLabel & JSXBase.HTMLAttributes<HTMLUiLabelElement>;

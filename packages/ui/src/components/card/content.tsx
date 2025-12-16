@@ -1,0 +1,19 @@
+import { Component, Host, h, Prop } from '@stencil/core'
+import { cn } from '../../utils/cn'
+
+@Component({
+  tag: 'ui-card-content',
+  styleUrl: 'content.css',
+  shadow: true,
+})
+export class UiCardContent {
+  @Prop() class?: string
+
+  render() {
+    return (
+      <Host class={cn('px-6', this.class)}>
+        <slot />
+      </Host>
+    )
+  }
+}

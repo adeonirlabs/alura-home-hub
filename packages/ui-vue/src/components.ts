@@ -22,6 +22,26 @@ export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineC
 ]);
 
 
+export const UiCard: StencilVueComponent<JSX.UiCard> = /*@__PURE__*/ defineContainer<JSX.UiCard>('ui-card', undefined, [
+  'class'
+]);
+
+
+export const UiCardContent: StencilVueComponent<JSX.UiCardContent> = /*@__PURE__*/ defineContainer<JSX.UiCardContent>('ui-card-content', undefined, [
+  'class'
+]);
+
+
+export const UiCardFooter: StencilVueComponent<JSX.UiCardFooter> = /*@__PURE__*/ defineContainer<JSX.UiCardFooter>('ui-card-footer', undefined, [
+  'class'
+]);
+
+
+export const UiCardHeader: StencilVueComponent<JSX.UiCardHeader> = /*@__PURE__*/ defineContainer<JSX.UiCardHeader>('ui-card-header', undefined, [
+  'class'
+]);
+
+
 export const UiCheckbox: StencilVueComponent<JSX.UiCheckbox> = /*@__PURE__*/ defineContainer<JSX.UiCheckbox>('ui-checkbox', undefined, [
   'checked',
   'indeterminate',

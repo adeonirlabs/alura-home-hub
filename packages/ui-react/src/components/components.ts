@@ -9,6 +9,10 @@
 
 import { type UiButtonCustomEvent, type UiInputCustomEvent, type UiTextareaCustomEvent } from "@home-hub/ui";
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from "@home-hub/ui/dist/components/ui-button.js";
+import { UiCardContent as UiCardContentElement, defineCustomElement as defineUiCardContent } from "@home-hub/ui/dist/components/ui-card-content.js";
+import { UiCardFooter as UiCardFooterElement, defineCustomElement as defineUiCardFooter } from "@home-hub/ui/dist/components/ui-card-footer.js";
+import { UiCardHeader as UiCardHeaderElement, defineCustomElement as defineUiCardHeader } from "@home-hub/ui/dist/components/ui-card-header.js";
+import { UiCard as UiCardElement, defineCustomElement as defineUiCard } from "@home-hub/ui/dist/components/ui-card.js";
 import { UiCheckbox as UiCheckboxElement, defineCustomElement as defineUiCheckbox } from "@home-hub/ui/dist/components/ui-checkbox.js";
 import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
 import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from "@home-hub/ui/dist/components/ui-label.js";
@@ -27,6 +31,50 @@ export const UiButton: StencilReactComponent<UiButtonElement, UiButtonEvents> = 
     react: React,
     events: { onUiClick: 'uiClick' } as UiButtonEvents,
     defineCustomElement: defineUiButton
+});
+
+export type UiCardEvents = NonNullable<unknown>;
+
+export const UiCard: StencilReactComponent<UiCardElement, UiCardEvents> = /*@__PURE__*/ createComponent<UiCardElement, UiCardEvents>({
+    tagName: 'ui-card',
+    elementClass: UiCardElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiCardEvents,
+    defineCustomElement: defineUiCard
+});
+
+export type UiCardContentEvents = NonNullable<unknown>;
+
+export const UiCardContent: StencilReactComponent<UiCardContentElement, UiCardContentEvents> = /*@__PURE__*/ createComponent<UiCardContentElement, UiCardContentEvents>({
+    tagName: 'ui-card-content',
+    elementClass: UiCardContentElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiCardContentEvents,
+    defineCustomElement: defineUiCardContent
+});
+
+export type UiCardFooterEvents = NonNullable<unknown>;
+
+export const UiCardFooter: StencilReactComponent<UiCardFooterElement, UiCardFooterEvents> = /*@__PURE__*/ createComponent<UiCardFooterElement, UiCardFooterEvents>({
+    tagName: 'ui-card-footer',
+    elementClass: UiCardFooterElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiCardFooterEvents,
+    defineCustomElement: defineUiCardFooter
+});
+
+export type UiCardHeaderEvents = NonNullable<unknown>;
+
+export const UiCardHeader: StencilReactComponent<UiCardHeaderElement, UiCardHeaderEvents> = /*@__PURE__*/ createComponent<UiCardHeaderElement, UiCardHeaderEvents>({
+    tagName: 'ui-card-header',
+    elementClass: UiCardHeaderElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiCardHeaderEvents,
+    defineCustomElement: defineUiCardHeader
 });
 
 export type UiCheckboxEvents = { onUiChange: EventName<CustomEvent<boolean>> };
