@@ -45,3 +45,21 @@ export const UiLabel: StencilVueComponent<JSX.UiLabel> = /*@__PURE__*/ defineCon
   'class'
 ]);
 
+
+export const UiTextarea: StencilVueComponent<JSX.UiTextarea> = /*@__PURE__*/ defineContainer<JSX.UiTextarea>('ui-textarea', undefined, [
+  'value',
+  'placeholder',
+  'disabled',
+  'rows',
+  'class',
+  'name',
+  'textareaId',
+  'uiInput',
+  'uiChange',
+  'uiBlur'
+], [
+  'uiInput',
+  'uiChange',
+  'uiBlur'
+]);
+

@@ -7,10 +7,11 @@
 
 /* eslint-disable */
 
-import { type UiButtonCustomEvent, type UiInputCustomEvent } from "@home-hub/ui";
+import { type UiButtonCustomEvent, type UiInputCustomEvent, type UiTextareaCustomEvent } from "@home-hub/ui";
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from "@home-hub/ui/dist/components/ui-button.js";
 import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
 import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from "@home-hub/ui/dist/components/ui-label.js";
+import { UiTextarea as UiTextareaElement, defineCustomElement as defineUiTextarea } from "@home-hub/ui/dist/components/ui-textarea.js";
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
@@ -54,4 +55,23 @@ export const UiLabel: StencilReactComponent<UiLabelElement, UiLabelEvents> = /*@
     react: React,
     events: {} as UiLabelEvents,
     defineCustomElement: defineUiLabel
+});
+
+export type UiTextareaEvents = {
+    onUiInput: EventName<CustomEvent<string>>,
+    onUiChange: EventName<CustomEvent<string>>,
+    onUiBlur: EventName<UiTextareaCustomEvent<FocusEvent>>
+};
+
+export const UiTextarea: StencilReactComponent<UiTextareaElement, UiTextareaEvents> = /*@__PURE__*/ createComponent<UiTextareaElement, UiTextareaEvents>({
+    tagName: 'ui-textarea',
+    elementClass: UiTextareaElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+        onUiInput: 'uiInput',
+        onUiChange: 'uiChange',
+        onUiBlur: 'uiBlur'
+    } as UiTextareaEvents,
+    defineCustomElement: defineUiTextarea
 });

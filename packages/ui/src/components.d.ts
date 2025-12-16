@@ -48,6 +48,21 @@ export namespace Components {
         "class": string;
         "htmlFor"?: string;
     }
+    interface UiTextarea {
+        "class": string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        "name"?: string;
+        "placeholder"?: string;
+        /**
+          * @default 3
+         */
+        "rows": number;
+        "textareaId"?: string;
+        "value"?: string;
+    }
 }
 export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -56,6 +71,10 @@ export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
 export interface UiInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUiInputElement;
+}
+export interface UiTextareaCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiTextareaElement;
 }
 declare global {
     interface HTMLUiButtonElementEventMap {
@@ -100,10 +119,30 @@ declare global {
         prototype: HTMLUiLabelElement;
         new (): HTMLUiLabelElement;
     };
+    interface HTMLUiTextareaElementEventMap {
+        "uiInput": string;
+        "uiChange": string;
+        "uiBlur": FocusEvent;
+    }
+    interface HTMLUiTextareaElement extends Components.UiTextarea, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiTextareaElementEventMap>(type: K, listener: (this: HTMLUiTextareaElement, ev: UiTextareaCustomEvent<HTMLUiTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiTextareaElementEventMap>(type: K, listener: (this: HTMLUiTextareaElement, ev: UiTextareaCustomEvent<HTMLUiTextareaElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiTextareaElement: {
+        prototype: HTMLUiTextareaElement;
+        new (): HTMLUiTextareaElement;
+    };
     interface HTMLElementTagNameMap {
         "ui-button": HTMLUiButtonElement;
         "ui-input": HTMLUiInputElement;
         "ui-label": HTMLUiLabelElement;
+        "ui-textarea": HTMLUiTextareaElement;
     }
 }
 declare namespace LocalJSX {
@@ -153,10 +192,29 @@ declare namespace LocalJSX {
         "class"?: string;
         "htmlFor"?: string;
     }
+    interface UiTextarea {
+        "class"?: string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        "name"?: string;
+        "onUiBlur"?: (event: UiTextareaCustomEvent<FocusEvent>) => void;
+        "onUiChange"?: (event: UiTextareaCustomEvent<string>) => void;
+        "onUiInput"?: (event: UiTextareaCustomEvent<string>) => void;
+        "placeholder"?: string;
+        /**
+          * @default 3
+         */
+        "rows"?: number;
+        "textareaId"?: string;
+        "value"?: string;
+    }
     interface IntrinsicElements {
         "ui-button": UiButton;
         "ui-input": UiInput;
         "ui-label": UiLabel;
+        "ui-textarea": UiTextarea;
     }
 }
 export { LocalJSX as JSX };
@@ -166,6 +224,7 @@ declare module "@stencil/core" {
             "ui-button": LocalJSX.UiButton & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
             "ui-input": LocalJSX.UiInput & JSXBase.HTMLAttributes<HTMLUiInputElement>;
             "ui-label": LocalJSX.UiLabel & JSXBase.HTMLAttributes<HTMLUiLabelElement>;
+            "ui-textarea": LocalJSX.UiTextarea & JSXBase.HTMLAttributes<HTMLUiTextareaElement>;
         }
     }
 }
