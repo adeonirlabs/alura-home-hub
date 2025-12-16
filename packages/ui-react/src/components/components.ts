@@ -7,8 +7,9 @@
 
 /* eslint-disable */
 
-import { type UiButtonCustomEvent } from "@home-hub/ui";
+import { type UiButtonCustomEvent, type UiInputCustomEvent } from "@home-hub/ui";
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from "@home-hub/ui/dist/components/ui-button.js";
+import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
@@ -22,4 +23,23 @@ export const UiButton: StencilReactComponent<UiButtonElement, UiButtonEvents> = 
     react: React,
     events: { onUiClick: 'uiClick' } as UiButtonEvents,
     defineCustomElement: defineUiButton
+});
+
+export type UiInputEvents = {
+    onUiInput: EventName<CustomEvent<string>>,
+    onUiChange: EventName<CustomEvent<string>>,
+    onUiBlur: EventName<UiInputCustomEvent<FocusEvent>>
+};
+
+export const UiInput: StencilReactComponent<UiInputElement, UiInputEvents> = /*@__PURE__*/ createComponent<UiInputElement, UiInputEvents>({
+    tagName: 'ui-input',
+    elementClass: UiInputElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+        onUiInput: 'uiInput',
+        onUiChange: 'uiChange',
+        onUiBlur: 'uiBlur'
+    } as UiInputEvents,
+    defineCustomElement: defineUiInput
 });

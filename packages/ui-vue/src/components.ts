@@ -21,3 +21,21 @@ export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineC
   'uiClick'
 ]);
 
+
+export const UiInput: StencilVueComponent<JSX.UiInput> = /*@__PURE__*/ defineContainer<JSX.UiInput>('ui-input', undefined, [
+  'value',
+  'type',
+  'placeholder',
+  'disabled',
+  'class',
+  'name',
+  'inputId',
+  'uiInput',
+  'uiChange',
+  'uiBlur'
+], [
+  'uiInput',
+  'uiChange',
+  'uiBlur'
+]);
+

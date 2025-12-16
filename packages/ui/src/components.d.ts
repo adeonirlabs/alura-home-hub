@@ -29,10 +29,29 @@ export namespace Components {
          */
         "variant": 'primary' | 'secondary' | 'outline' | 'ghost';
     }
+    interface UiInput {
+        "class": string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        "inputId"?: string;
+        "name"?: string;
+        "placeholder"?: string;
+        /**
+          * @default 'text'
+         */
+        "type": 'text' | 'email' | 'password' | 'tel' | 'url';
+        "value"?: string;
+    }
 }
 export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUiButtonElement;
+}
+export interface UiInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiInputElement;
 }
 declare global {
     interface HTMLUiButtonElementEventMap {
@@ -52,8 +71,28 @@ declare global {
         prototype: HTMLUiButtonElement;
         new (): HTMLUiButtonElement;
     };
+    interface HTMLUiInputElementEventMap {
+        "uiInput": string;
+        "uiChange": string;
+        "uiBlur": FocusEvent;
+    }
+    interface HTMLUiInputElement extends Components.UiInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiInputElementEventMap>(type: K, listener: (this: HTMLUiInputElement, ev: UiInputCustomEvent<HTMLUiInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiInputElementEventMap>(type: K, listener: (this: HTMLUiInputElement, ev: UiInputCustomEvent<HTMLUiInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiInputElement: {
+        prototype: HTMLUiInputElement;
+        new (): HTMLUiInputElement;
+    };
     interface HTMLElementTagNameMap {
         "ui-button": HTMLUiButtonElement;
+        "ui-input": HTMLUiInputElement;
     }
 }
 declare namespace LocalJSX {
@@ -81,8 +120,27 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'secondary' | 'outline' | 'ghost';
     }
+    interface UiInput {
+        "class"?: string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        "inputId"?: string;
+        "name"?: string;
+        "onUiBlur"?: (event: UiInputCustomEvent<FocusEvent>) => void;
+        "onUiChange"?: (event: UiInputCustomEvent<string>) => void;
+        "onUiInput"?: (event: UiInputCustomEvent<string>) => void;
+        "placeholder"?: string;
+        /**
+          * @default 'text'
+         */
+        "type"?: 'text' | 'email' | 'password' | 'tel' | 'url';
+        "value"?: string;
+    }
     interface IntrinsicElements {
         "ui-button": UiButton;
+        "ui-input": UiInput;
     }
 }
 export { LocalJSX as JSX };
@@ -90,6 +148,7 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "ui-button": LocalJSX.UiButton & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
+            "ui-input": LocalJSX.UiInput & JSXBase.HTMLAttributes<HTMLUiInputElement>;
         }
     }
 }
