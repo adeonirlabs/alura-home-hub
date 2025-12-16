@@ -22,6 +22,19 @@ export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineC
 ]);
 
 
+export const UiCheckbox: StencilVueComponent<JSX.UiCheckbox> = /*@__PURE__*/ defineContainer<JSX.UiCheckbox>('ui-checkbox', undefined, [
+  'checked',
+  'indeterminate',
+  'disabled',
+  'class',
+  'name',
+  'value',
+  'uiChange'
+], [
+  'uiChange'
+]);
+
+
 export const UiInput: StencilVueComponent<JSX.UiInput> = /*@__PURE__*/ defineContainer<JSX.UiInput>('ui-input', undefined, [
   'value',
   'type',

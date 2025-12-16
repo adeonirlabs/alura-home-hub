@@ -9,6 +9,7 @@
 
 import { type UiButtonCustomEvent, type UiInputCustomEvent, type UiTextareaCustomEvent } from "@home-hub/ui";
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from "@home-hub/ui/dist/components/ui-button.js";
+import { UiCheckbox as UiCheckboxElement, defineCustomElement as defineUiCheckbox } from "@home-hub/ui/dist/components/ui-checkbox.js";
 import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
 import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from "@home-hub/ui/dist/components/ui-label.js";
 import { UiTextarea as UiTextareaElement, defineCustomElement as defineUiTextarea } from "@home-hub/ui/dist/components/ui-textarea.js";
@@ -25,6 +26,17 @@ export const UiButton: StencilReactComponent<UiButtonElement, UiButtonEvents> = 
     react: React,
     events: { onUiClick: 'uiClick' } as UiButtonEvents,
     defineCustomElement: defineUiButton
+});
+
+export type UiCheckboxEvents = { onUiChange: EventName<CustomEvent<boolean>> };
+
+export const UiCheckbox: StencilReactComponent<UiCheckboxElement, UiCheckboxEvents> = /*@__PURE__*/ createComponent<UiCheckboxElement, UiCheckboxEvents>({
+    tagName: 'ui-checkbox',
+    elementClass: UiCheckboxElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: { onUiChange: 'uiChange' } as UiCheckboxEvents,
+    defineCustomElement: defineUiCheckbox
 });
 
 export type UiInputEvents = {

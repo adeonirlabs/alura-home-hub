@@ -466,6 +466,9 @@ importers:
       clsx:
         specifier: 2.1.1
         version: 2.1.1
+      lucide-static:
+        specifier: 0.561.0
+        version: 0.561.0
       tailwind-merge:
         specifier: 3.4.0
         version: 3.4.0
@@ -3390,6 +3393,9 @@ packages:
     resolution: {integrity: sha512-Y59gMY38tl4/i0qewcqohPdEbieBy7SovpBL9IFebhc2mDd8x4PZSOsiFRkpPcOq6bj1r/mjH/Rk73gSlIJP2A==}
     peerDependencies:
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  lucide-static@0.561.0:
+    resolution: {integrity: sha512-g8ZH7FmkASB/fxutFHXqsBdJnM9S9/p1Mei005CskWTws7+U+evwZUVWUyz8CSquJ8p4G/CBJ488Ip3ZlamxfQ==}
 
   lucide-vue-next@0.561.0:
     resolution: {integrity: sha512-c5HUckO0qHklVSOf/0vaSR3pEb8fYImRDCRDLde56uqS9js0D/e3RAvq0/YFWjkmyOBKCb0/IdskdoHZQEkT5g==}
@@ -7760,6 +7766,8 @@ snapshots:
   lucide-react@0.561.0(react@19.2.3):
     dependencies:
       react: 19.2.3
+
+  lucide-static@0.561.0: {}
 
   lucide-vue-next@0.561.0(vue@3.5.25(typescript@5.9.3)):
     dependencies:
