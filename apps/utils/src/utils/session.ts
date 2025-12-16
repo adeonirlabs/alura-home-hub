@@ -1,5 +1,5 @@
 import Cookies from 'universal-cookie'
-import type { SessionCookie } from '~/types'
+import type { SessionCookie } from '../types'
 
 const cookies = new Cookies()
 const COOKIE_KEY = 'home-hub:auth'

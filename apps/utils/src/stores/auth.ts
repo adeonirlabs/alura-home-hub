@@ -1,5 +1,4 @@
 import { createStore } from 'zustand/vanilla'
-import type { AuthStore, RegisteredUser, User } from '~/types'
 import {
   addUser,
   clearSession,
@@ -10,6 +9,7 @@ import {
   updateUser,
   userExists,
 } from '~/utils'
+import type { AuthStore, RegisteredUser, User } from '../types'
 
 export function getUserHash(userId: string): string {
   return userId.split('-')[0]

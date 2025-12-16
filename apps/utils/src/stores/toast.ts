@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla'
-import type { ToastOptions, ToastStore, ToastType } from '~/types'
+import type { ToastOptions, ToastStore, ToastType } from '../types'
 
 export const toastStore = createStore<ToastStore>()((set) => ({
   toasts: [],

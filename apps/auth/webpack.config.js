@@ -46,5 +46,9 @@ module.exports = (webpackConfigEnv, argv) => {
       ],
     },
     plugins: [new VueLoaderPlugin()],
+    watchOptions: {
+      ignored: /node_modules\/(?!@home-hub)/,
+      followSymlinks: true,
+    },
   })
 }

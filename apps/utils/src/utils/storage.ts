@@ -1,5 +1,5 @@
 import defaultUsers from '~/data/default-users.json'
-import type { RegisteredUser, User } from '~/types'
+import type { RegisteredUser, User } from '../types'
 
 const USERS_STORAGE_KEY = 'home-hub:users'
 

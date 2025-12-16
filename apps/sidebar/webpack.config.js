@@ -31,5 +31,9 @@ module.exports = (webpackConfigEnv, argv) => {
         },
       ],
     },
+    watchOptions: {
+      ignored: /node_modules\/(?!@home-hub)/,
+      followSymlinks: true,
+    },
   })
 }

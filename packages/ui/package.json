@@ -1,0 +1,49 @@
+{
+  "name": "@home-hub/ui",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./loader": {
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js",
+      "types": "./loader/index.d.ts"
+    },
+    "./dist/components/*": {
+      "import": "./dist/components/*",
+      "types": "./dist/components/*"
+    }
+  },
+  "files": [
+    "dist/",
+    "loader/"
+  ],
+  "scripts": {
+    "start": "stencil build --dev --watch",
+    "build": "stencil build",
+    "test": "stencil test --spec",
+    "lint": "biome check --write"
+  },
+  "dependencies": {
+    "@babel/runtime": "7.28.4",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@stencil/core": "4.39.0",
+    "@stencil/react-output-target": "1.2.0",
+    "@stencil/vue-output-target": "0.11.8",
+    "@tailwindcss/postcss": "4.1.18",
+    "stencil-tailwind-plugin": "2.0.5",
+    "tailwindcss": "4.1.18",
+    "ts-config-single-spa": "3.0.0"
+  }
+}
