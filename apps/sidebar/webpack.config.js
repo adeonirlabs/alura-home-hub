@@ -13,6 +13,10 @@ module.exports = (webpackConfigEnv, argv) => {
 
   defaultConfig.module.rules = defaultConfig.module.rules.filter((rule) => !rule.test?.toString().includes('css'))
 
+  // Remove the RegExp that externalizes all @home-hub/* packages
+  // We want to bundle @home-hub/ui-react and @home-hub/ui, but keep @home-hub/utils as external
+  defaultConfig.externals = defaultConfig.externals.filter((ext) => !(ext instanceof RegExp))
+
   return merge(defaultConfig, {
     externals: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'single-spa-react', '@home-hub/utils'],
     devServer: {

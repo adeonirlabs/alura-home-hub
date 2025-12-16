@@ -235,6 +235,9 @@ importers:
 
   apps/root:
     dependencies:
+      '@home-hub/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@home-hub/utils':
         specifier: workspace:*
         version: link:../utils
