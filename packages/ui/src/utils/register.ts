@@ -17,10 +17,16 @@ export function registerComponents(): void {
     'ui-card-header',
     'ui-card-content',
     'ui-card-footer',
+    'ui-dialog',
+    'ui-dialog-close',
+    'ui-dialog-content',
+    'ui-dialog-description',
+    'ui-dialog-footer',
+    'ui-dialog-header',
+    'ui-dialog-title',
     'ui-dropdown',
     'ui-dropdown-item',
     'ui-dropdown-separator',
-    'ui-modal',
   ]
 
   for (const tagName of elementsToRegister) {

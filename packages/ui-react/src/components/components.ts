@@ -14,6 +14,13 @@ import { UiCardFooter as UiCardFooterElement, defineCustomElement as defineUiCar
 import { UiCardHeader as UiCardHeaderElement, defineCustomElement as defineUiCardHeader } from "@home-hub/ui/dist/components/ui-card-header.js";
 import { UiCard as UiCardElement, defineCustomElement as defineUiCard } from "@home-hub/ui/dist/components/ui-card.js";
 import { UiCheckbox as UiCheckboxElement, defineCustomElement as defineUiCheckbox } from "@home-hub/ui/dist/components/ui-checkbox.js";
+import { UiDialogClose as UiDialogCloseElement, defineCustomElement as defineUiDialogClose } from "@home-hub/ui/dist/components/ui-dialog-close.js";
+import { UiDialogContent as UiDialogContentElement, defineCustomElement as defineUiDialogContent } from "@home-hub/ui/dist/components/ui-dialog-content.js";
+import { UiDialogDescription as UiDialogDescriptionElement, defineCustomElement as defineUiDialogDescription } from "@home-hub/ui/dist/components/ui-dialog-description.js";
+import { UiDialogFooter as UiDialogFooterElement, defineCustomElement as defineUiDialogFooter } from "@home-hub/ui/dist/components/ui-dialog-footer.js";
+import { UiDialogHeader as UiDialogHeaderElement, defineCustomElement as defineUiDialogHeader } from "@home-hub/ui/dist/components/ui-dialog-header.js";
+import { UiDialogTitle as UiDialogTitleElement, defineCustomElement as defineUiDialogTitle } from "@home-hub/ui/dist/components/ui-dialog-title.js";
+import { UiDialog as UiDialogElement, defineCustomElement as defineUiDialog } from "@home-hub/ui/dist/components/ui-dialog.js";
 import { UiDropdownItem as UiDropdownItemElement, defineCustomElement as defineUiDropdownItem } from "@home-hub/ui/dist/components/ui-dropdown-item.js";
 import { UiDropdownSeparator as UiDropdownSeparatorElement, defineCustomElement as defineUiDropdownSeparator } from "@home-hub/ui/dist/components/ui-dropdown-separator.js";
 import { UiDropdown as UiDropdownElement, defineCustomElement as defineUiDropdown } from "@home-hub/ui/dist/components/ui-dropdown.js";
@@ -89,6 +96,83 @@ export const UiCheckbox: StencilReactComponent<UiCheckboxElement, UiCheckboxEven
     react: React,
     events: { onUiChange: 'uiChange' } as UiCheckboxEvents,
     defineCustomElement: defineUiCheckbox
+});
+
+export type UiDialogEvents = { onUiOpenChange: EventName<CustomEvent<boolean>> };
+
+export const UiDialog: StencilReactComponent<UiDialogElement, UiDialogEvents> = /*@__PURE__*/ createComponent<UiDialogElement, UiDialogEvents>({
+    tagName: 'ui-dialog',
+    elementClass: UiDialogElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: { onUiOpenChange: 'uiOpenChange' } as UiDialogEvents,
+    defineCustomElement: defineUiDialog
+});
+
+export type UiDialogCloseEvents = { onUiDialogClose: EventName<CustomEvent<void>> };
+
+export const UiDialogClose: StencilReactComponent<UiDialogCloseElement, UiDialogCloseEvents> = /*@__PURE__*/ createComponent<UiDialogCloseElement, UiDialogCloseEvents>({
+    tagName: 'ui-dialog-close',
+    elementClass: UiDialogCloseElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: { onUiDialogClose: 'uiDialogClose' } as UiDialogCloseEvents,
+    defineCustomElement: defineUiDialogClose
+});
+
+export type UiDialogContentEvents = { onUiDialogClose: EventName<CustomEvent<void>> };
+
+export const UiDialogContent: StencilReactComponent<UiDialogContentElement, UiDialogContentEvents> = /*@__PURE__*/ createComponent<UiDialogContentElement, UiDialogContentEvents>({
+    tagName: 'ui-dialog-content',
+    elementClass: UiDialogContentElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: { onUiDialogClose: 'uiDialogClose' } as UiDialogContentEvents,
+    defineCustomElement: defineUiDialogContent
+});
+
+export type UiDialogDescriptionEvents = NonNullable<unknown>;
+
+export const UiDialogDescription: StencilReactComponent<UiDialogDescriptionElement, UiDialogDescriptionEvents> = /*@__PURE__*/ createComponent<UiDialogDescriptionElement, UiDialogDescriptionEvents>({
+    tagName: 'ui-dialog-description',
+    elementClass: UiDialogDescriptionElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiDialogDescriptionEvents,
+    defineCustomElement: defineUiDialogDescription
+});
+
+export type UiDialogFooterEvents = NonNullable<unknown>;
+
+export const UiDialogFooter: StencilReactComponent<UiDialogFooterElement, UiDialogFooterEvents> = /*@__PURE__*/ createComponent<UiDialogFooterElement, UiDialogFooterEvents>({
+    tagName: 'ui-dialog-footer',
+    elementClass: UiDialogFooterElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiDialogFooterEvents,
+    defineCustomElement: defineUiDialogFooter
+});
+
+export type UiDialogHeaderEvents = NonNullable<unknown>;
+
+export const UiDialogHeader: StencilReactComponent<UiDialogHeaderElement, UiDialogHeaderEvents> = /*@__PURE__*/ createComponent<UiDialogHeaderElement, UiDialogHeaderEvents>({
+    tagName: 'ui-dialog-header',
+    elementClass: UiDialogHeaderElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiDialogHeaderEvents,
+    defineCustomElement: defineUiDialogHeader
+});
+
+export type UiDialogTitleEvents = NonNullable<unknown>;
+
+export const UiDialogTitle: StencilReactComponent<UiDialogTitleElement, UiDialogTitleEvents> = /*@__PURE__*/ createComponent<UiDialogTitleElement, UiDialogTitleEvents>({
+    tagName: 'ui-dialog-title',
+    elementClass: UiDialogTitleElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiDialogTitleEvents,
+    defineCustomElement: defineUiDialogTitle
 });
 
 export type UiDropdownEvents = { onUiOpenChange: EventName<CustomEvent<boolean>> };

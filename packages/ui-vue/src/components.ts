@@ -55,6 +55,50 @@ export const UiCheckbox: StencilVueComponent<JSX.UiCheckbox> = /*@__PURE__*/ def
 ]);
 
 
+export const UiDialog: StencilVueComponent<JSX.UiDialog> = /*@__PURE__*/ defineContainer<JSX.UiDialog>('ui-dialog', undefined, [
+  'class',
+  'uiOpenChange'
+], [
+  'uiOpenChange'
+]);
+
+
+export const UiDialogClose: StencilVueComponent<JSX.UiDialogClose> = /*@__PURE__*/ defineContainer<JSX.UiDialogClose>('ui-dialog-close', undefined, [
+  'class',
+  'uiDialogClose'
+], [
+  'uiDialogClose'
+]);
+
+
+export const UiDialogContent: StencilVueComponent<JSX.UiDialogContent> = /*@__PURE__*/ defineContainer<JSX.UiDialogContent>('ui-dialog-content', undefined, [
+  'class',
+  'uiDialogClose'
+], [
+  'uiDialogClose'
+]);
+
+
+export const UiDialogDescription: StencilVueComponent<JSX.UiDialogDescription> = /*@__PURE__*/ defineContainer<JSX.UiDialogDescription>('ui-dialog-description', undefined, [
+  'class'
+]);
+
+
+export const UiDialogFooter: StencilVueComponent<JSX.UiDialogFooter> = /*@__PURE__*/ defineContainer<JSX.UiDialogFooter>('ui-dialog-footer', undefined, [
+  'class'
+]);
+
+
+export const UiDialogHeader: StencilVueComponent<JSX.UiDialogHeader> = /*@__PURE__*/ defineContainer<JSX.UiDialogHeader>('ui-dialog-header', undefined, [
+  'class'
+]);
+
+
+export const UiDialogTitle: StencilVueComponent<JSX.UiDialogTitle> = /*@__PURE__*/ defineContainer<JSX.UiDialogTitle>('ui-dialog-title', undefined, [
+  'class'
+]);
+
+
 export const UiDropdown: StencilVueComponent<JSX.UiDropdown> = /*@__PURE__*/ defineContainer<JSX.UiDropdown>('ui-dropdown', undefined, [
   'class',
   'align',

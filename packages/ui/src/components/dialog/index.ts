@@ -1,0 +1,7 @@
+export { UiDialogClose } from './close'
+export { UiDialogContent } from './content'
+export { UiDialogDescription } from './description'
+export { UiDialogFooter } from './footer'
+export { UiDialogHeader } from './header'
+export { UiDialog } from './root'
+export { UiDialogTitle } from './title'

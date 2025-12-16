@@ -1,6 +1,7 @@
 export { UiButton } from './components/button'
 export * from './components/card'
 export { UiCheckbox } from './components/checkbox'
+export * from './components/dialog'
 export * from './components/dropdown'
 export { UiInput } from './components/input'
 export { UiLabel } from './components/label'

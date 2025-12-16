@@ -58,6 +58,29 @@ export namespace Components {
         "name"?: string;
         "value"?: string;
     }
+    interface UiDialog {
+        "class": string;
+        "close": () => Promise<void>;
+        "open": () => Promise<void>;
+    }
+    interface UiDialogClose {
+        "class": string;
+    }
+    interface UiDialogContent {
+        "class": string;
+    }
+    interface UiDialogDescription {
+        "class": string;
+    }
+    interface UiDialogFooter {
+        "class": string;
+    }
+    interface UiDialogHeader {
+        "class": string;
+    }
+    interface UiDialogTitle {
+        "class": string;
+    }
     interface UiDropdown {
         /**
           * @default 'start'
@@ -128,6 +151,18 @@ export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
 export interface UiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUiCheckboxElement;
+}
+export interface UiDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiDialogElement;
+}
+export interface UiDialogCloseCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiDialogCloseElement;
+}
+export interface UiDialogContentCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiDialogContentElement;
 }
 export interface UiDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -203,6 +238,81 @@ declare global {
     var HTMLUiCheckboxElement: {
         prototype: HTMLUiCheckboxElement;
         new (): HTMLUiCheckboxElement;
+    };
+    interface HTMLUiDialogElementEventMap {
+        "uiOpenChange": boolean;
+    }
+    interface HTMLUiDialogElement extends Components.UiDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiDialogElementEventMap>(type: K, listener: (this: HTMLUiDialogElement, ev: UiDialogCustomEvent<HTMLUiDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiDialogElementEventMap>(type: K, listener: (this: HTMLUiDialogElement, ev: UiDialogCustomEvent<HTMLUiDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiDialogElement: {
+        prototype: HTMLUiDialogElement;
+        new (): HTMLUiDialogElement;
+    };
+    interface HTMLUiDialogCloseElementEventMap {
+        "uiDialogClose": void;
+    }
+    interface HTMLUiDialogCloseElement extends Components.UiDialogClose, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiDialogCloseElementEventMap>(type: K, listener: (this: HTMLUiDialogCloseElement, ev: UiDialogCloseCustomEvent<HTMLUiDialogCloseElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiDialogCloseElementEventMap>(type: K, listener: (this: HTMLUiDialogCloseElement, ev: UiDialogCloseCustomEvent<HTMLUiDialogCloseElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiDialogCloseElement: {
+        prototype: HTMLUiDialogCloseElement;
+        new (): HTMLUiDialogCloseElement;
+    };
+    interface HTMLUiDialogContentElementEventMap {
+        "uiDialogClose": void;
+    }
+    interface HTMLUiDialogContentElement extends Components.UiDialogContent, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiDialogContentElementEventMap>(type: K, listener: (this: HTMLUiDialogContentElement, ev: UiDialogContentCustomEvent<HTMLUiDialogContentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiDialogContentElementEventMap>(type: K, listener: (this: HTMLUiDialogContentElement, ev: UiDialogContentCustomEvent<HTMLUiDialogContentElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiDialogContentElement: {
+        prototype: HTMLUiDialogContentElement;
+        new (): HTMLUiDialogContentElement;
+    };
+    interface HTMLUiDialogDescriptionElement extends Components.UiDialogDescription, HTMLStencilElement {
+    }
+    var HTMLUiDialogDescriptionElement: {
+        prototype: HTMLUiDialogDescriptionElement;
+        new (): HTMLUiDialogDescriptionElement;
+    };
+    interface HTMLUiDialogFooterElement extends Components.UiDialogFooter, HTMLStencilElement {
+    }
+    var HTMLUiDialogFooterElement: {
+        prototype: HTMLUiDialogFooterElement;
+        new (): HTMLUiDialogFooterElement;
+    };
+    interface HTMLUiDialogHeaderElement extends Components.UiDialogHeader, HTMLStencilElement {
+    }
+    var HTMLUiDialogHeaderElement: {
+        prototype: HTMLUiDialogHeaderElement;
+        new (): HTMLUiDialogHeaderElement;
+    };
+    interface HTMLUiDialogTitleElement extends Components.UiDialogTitle, HTMLStencilElement {
+    }
+    var HTMLUiDialogTitleElement: {
+        prototype: HTMLUiDialogTitleElement;
+        new (): HTMLUiDialogTitleElement;
     };
     interface HTMLUiDropdownElementEventMap {
         "uiOpenChange": boolean;
@@ -301,6 +411,13 @@ declare global {
         "ui-card-footer": HTMLUiCardFooterElement;
         "ui-card-header": HTMLUiCardHeaderElement;
         "ui-checkbox": HTMLUiCheckboxElement;
+        "ui-dialog": HTMLUiDialogElement;
+        "ui-dialog-close": HTMLUiDialogCloseElement;
+        "ui-dialog-content": HTMLUiDialogContentElement;
+        "ui-dialog-description": HTMLUiDialogDescriptionElement;
+        "ui-dialog-footer": HTMLUiDialogFooterElement;
+        "ui-dialog-header": HTMLUiDialogHeaderElement;
+        "ui-dialog-title": HTMLUiDialogTitleElement;
         "ui-dropdown": HTMLUiDropdownElement;
         "ui-dropdown-item": HTMLUiDropdownItemElement;
         "ui-dropdown-separator": HTMLUiDropdownSeparatorElement;
@@ -364,6 +481,30 @@ declare namespace LocalJSX {
         "name"?: string;
         "onUiChange"?: (event: UiCheckboxCustomEvent<boolean>) => void;
         "value"?: string;
+    }
+    interface UiDialog {
+        "class"?: string;
+        "onUiOpenChange"?: (event: UiDialogCustomEvent<boolean>) => void;
+    }
+    interface UiDialogClose {
+        "class"?: string;
+        "onUiDialogClose"?: (event: UiDialogCloseCustomEvent<void>) => void;
+    }
+    interface UiDialogContent {
+        "class"?: string;
+        "onUiDialogClose"?: (event: UiDialogContentCustomEvent<void>) => void;
+    }
+    interface UiDialogDescription {
+        "class"?: string;
+    }
+    interface UiDialogFooter {
+        "class"?: string;
+    }
+    interface UiDialogHeader {
+        "class"?: string;
+    }
+    interface UiDialogTitle {
+        "class"?: string;
     }
     interface UiDropdown {
         /**
@@ -439,6 +580,13 @@ declare namespace LocalJSX {
         "ui-card-footer": UiCardFooter;
         "ui-card-header": UiCardHeader;
         "ui-checkbox": UiCheckbox;
+        "ui-dialog": UiDialog;
+        "ui-dialog-close": UiDialogClose;
+        "ui-dialog-content": UiDialogContent;
+        "ui-dialog-description": UiDialogDescription;
+        "ui-dialog-footer": UiDialogFooter;
+        "ui-dialog-header": UiDialogHeader;
+        "ui-dialog-title": UiDialogTitle;
         "ui-dropdown": UiDropdown;
         "ui-dropdown-item": UiDropdownItem;
         "ui-dropdown-separator": UiDropdownSeparator;
@@ -458,6 +606,13 @@ declare module "@stencil/core" {
             "ui-card-footer": LocalJSX.UiCardFooter & JSXBase.HTMLAttributes<HTMLUiCardFooterElement>;
             "ui-card-header": LocalJSX.UiCardHeader & JSXBase.HTMLAttributes<HTMLUiCardHeaderElement>;
             "ui-checkbox": LocalJSX.UiCheckbox & JSXBase.HTMLAttributes<HTMLUiCheckboxElement>;
+            "ui-dialog": LocalJSX.UiDialog & JSXBase.HTMLAttributes<HTMLUiDialogElement>;
+            "ui-dialog-close": LocalJSX.UiDialogClose & JSXBase.HTMLAttributes<HTMLUiDialogCloseElement>;
+            "ui-dialog-content": LocalJSX.UiDialogContent & JSXBase.HTMLAttributes<HTMLUiDialogContentElement>;
+            "ui-dialog-description": LocalJSX.UiDialogDescription & JSXBase.HTMLAttributes<HTMLUiDialogDescriptionElement>;
+            "ui-dialog-footer": LocalJSX.UiDialogFooter & JSXBase.HTMLAttributes<HTMLUiDialogFooterElement>;
+            "ui-dialog-header": LocalJSX.UiDialogHeader & JSXBase.HTMLAttributes<HTMLUiDialogHeaderElement>;
+            "ui-dialog-title": LocalJSX.UiDialogTitle & JSXBase.HTMLAttributes<HTMLUiDialogTitleElement>;
             "ui-dropdown": LocalJSX.UiDropdown & JSXBase.HTMLAttributes<HTMLUiDropdownElement>;
             "ui-dropdown-item": LocalJSX.UiDropdownItem & JSXBase.HTMLAttributes<HTMLUiDropdownItemElement>;
             "ui-dropdown-separator": LocalJSX.UiDropdownSeparator & JSXBase.HTMLAttributes<HTMLUiDropdownSeparatorElement>;
