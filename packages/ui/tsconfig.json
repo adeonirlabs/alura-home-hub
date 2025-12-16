@@ -1,5 +1,4 @@
 {
-  "extends": "ts-config-single-spa",
   "compilerOptions": {
     "outDir": "./dist",
     "module": "esnext",
@@ -10,7 +9,11 @@
     "jsxFactory": "h",
     "jsxFragmentFactory": "Fragment",
     "allowSyntheticDefaultImports": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "declaration": true,
+    "declarationMap": true,
+    "strict": false
   },
   "include": ["src"],
   "exclude": ["node_modules"]

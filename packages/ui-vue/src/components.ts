@@ -9,3 +9,15 @@ import { defineCustomElements } from '@home-hub/ui/loader';
 
 defineCustomElements();
 
+export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineContainer<JSX.UiButton>('ui-button', undefined, [
+  'variant',
+  'size',
+  'disabled',
+  'loading',
+  'class',
+  'type',
+  'uiClick'
+], [
+  'uiClick'
+]);
+

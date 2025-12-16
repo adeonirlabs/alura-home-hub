@@ -2,5 +2,17 @@
   "extends": "//",
   "files": {
     "includes": ["**", "!src/components.d.ts"]
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off"
+          }
+        }
+      }
+    }
+  ]
 }
