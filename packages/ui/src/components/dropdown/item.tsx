@@ -1,0 +1,49 @@
+import { Component, Event, type EventEmitter, Host, h, Prop } from '@stencil/core'
+import { cn } from '../../utils/cn'
+
+@Component({
+  tag: 'ui-dropdown-item',
+  styleUrl: 'item.css',
+  shadow: true,
+})
+export class UiDropdownItem {
+  @Prop() disabled: boolean = false
+  @Prop() class: string
+
+  @Event() uiSelect: EventEmitter<void>
+
+  private handleClick = () => {
+    if (!this.disabled) {
+      this.uiSelect.emit()
+    }
+  }
+
+  private handleKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      this.handleClick()
+    }
+  }
+
+  render() {
+    return (
+      <Host>
+        <div
+          role="menuitem"
+          tabIndex={this.disabled ? -1 : 0}
+          onClick={this.handleClick}
+          onKeyDown={this.handleKeydown}
+          class={cn(
+            'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors',
+            'hover:bg-zinc-200',
+            'focus-visible:bg-zinc-200',
+            this.disabled && 'pointer-events-none opacity-50',
+            this.class,
+          )}
+        >
+          <slot />
+        </div>
+      </Host>
+    )
+  }
+}

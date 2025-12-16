@@ -14,6 +14,9 @@ import { UiCardFooter as UiCardFooterElement, defineCustomElement as defineUiCar
 import { UiCardHeader as UiCardHeaderElement, defineCustomElement as defineUiCardHeader } from "@home-hub/ui/dist/components/ui-card-header.js";
 import { UiCard as UiCardElement, defineCustomElement as defineUiCard } from "@home-hub/ui/dist/components/ui-card.js";
 import { UiCheckbox as UiCheckboxElement, defineCustomElement as defineUiCheckbox } from "@home-hub/ui/dist/components/ui-checkbox.js";
+import { UiDropdownItem as UiDropdownItemElement, defineCustomElement as defineUiDropdownItem } from "@home-hub/ui/dist/components/ui-dropdown-item.js";
+import { UiDropdownSeparator as UiDropdownSeparatorElement, defineCustomElement as defineUiDropdownSeparator } from "@home-hub/ui/dist/components/ui-dropdown-separator.js";
+import { UiDropdown as UiDropdownElement, defineCustomElement as defineUiDropdown } from "@home-hub/ui/dist/components/ui-dropdown.js";
 import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from "@home-hub/ui/dist/components/ui-input.js";
 import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from "@home-hub/ui/dist/components/ui-label.js";
 import { UiLink as UiLinkElement, defineCustomElement as defineUiLink } from "@home-hub/ui/dist/components/ui-link.js";
@@ -86,6 +89,39 @@ export const UiCheckbox: StencilReactComponent<UiCheckboxElement, UiCheckboxEven
     react: React,
     events: { onUiChange: 'uiChange' } as UiCheckboxEvents,
     defineCustomElement: defineUiCheckbox
+});
+
+export type UiDropdownEvents = { onUiOpenChange: EventName<CustomEvent<boolean>> };
+
+export const UiDropdown: StencilReactComponent<UiDropdownElement, UiDropdownEvents> = /*@__PURE__*/ createComponent<UiDropdownElement, UiDropdownEvents>({
+    tagName: 'ui-dropdown',
+    elementClass: UiDropdownElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: { onUiOpenChange: 'uiOpenChange' } as UiDropdownEvents,
+    defineCustomElement: defineUiDropdown
+});
+
+export type UiDropdownItemEvents = { onUiSelect: EventName<CustomEvent<void>> };
+
+export const UiDropdownItem: StencilReactComponent<UiDropdownItemElement, UiDropdownItemEvents> = /*@__PURE__*/ createComponent<UiDropdownItemElement, UiDropdownItemEvents>({
+    tagName: 'ui-dropdown-item',
+    elementClass: UiDropdownItemElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: { onUiSelect: 'uiSelect' } as UiDropdownItemEvents,
+    defineCustomElement: defineUiDropdownItem
+});
+
+export type UiDropdownSeparatorEvents = NonNullable<unknown>;
+
+export const UiDropdownSeparator: StencilReactComponent<UiDropdownSeparatorElement, UiDropdownSeparatorEvents> = /*@__PURE__*/ createComponent<UiDropdownSeparatorElement, UiDropdownSeparatorEvents>({
+    tagName: 'ui-dropdown-separator',
+    elementClass: UiDropdownSeparatorElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiDropdownSeparatorEvents,
+    defineCustomElement: defineUiDropdownSeparator
 });
 
 export type UiInputEvents = {

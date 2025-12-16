@@ -58,6 +58,26 @@ export namespace Components {
         "name"?: string;
         "value"?: string;
     }
+    interface UiDropdown {
+        /**
+          * @default 'start'
+         */
+        "align": 'start' | 'end';
+        "class": string;
+        "close": () => Promise<void>;
+        "open": () => Promise<void>;
+        "toggle": () => Promise<void>;
+    }
+    interface UiDropdownItem {
+        "class": string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+    }
+    interface UiDropdownSeparator {
+        "class": string;
+    }
     interface UiInput {
         "class": string;
         /**
@@ -108,6 +128,14 @@ export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
 export interface UiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUiCheckboxElement;
+}
+export interface UiDropdownCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiDropdownElement;
+}
+export interface UiDropdownItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiDropdownItemElement;
 }
 export interface UiInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -176,6 +204,46 @@ declare global {
         prototype: HTMLUiCheckboxElement;
         new (): HTMLUiCheckboxElement;
     };
+    interface HTMLUiDropdownElementEventMap {
+        "uiOpenChange": boolean;
+    }
+    interface HTMLUiDropdownElement extends Components.UiDropdown, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiDropdownElementEventMap>(type: K, listener: (this: HTMLUiDropdownElement, ev: UiDropdownCustomEvent<HTMLUiDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiDropdownElementEventMap>(type: K, listener: (this: HTMLUiDropdownElement, ev: UiDropdownCustomEvent<HTMLUiDropdownElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiDropdownElement: {
+        prototype: HTMLUiDropdownElement;
+        new (): HTMLUiDropdownElement;
+    };
+    interface HTMLUiDropdownItemElementEventMap {
+        "uiSelect": void;
+    }
+    interface HTMLUiDropdownItemElement extends Components.UiDropdownItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiDropdownItemElementEventMap>(type: K, listener: (this: HTMLUiDropdownItemElement, ev: UiDropdownItemCustomEvent<HTMLUiDropdownItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiDropdownItemElementEventMap>(type: K, listener: (this: HTMLUiDropdownItemElement, ev: UiDropdownItemCustomEvent<HTMLUiDropdownItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiDropdownItemElement: {
+        prototype: HTMLUiDropdownItemElement;
+        new (): HTMLUiDropdownItemElement;
+    };
+    interface HTMLUiDropdownSeparatorElement extends Components.UiDropdownSeparator, HTMLStencilElement {
+    }
+    var HTMLUiDropdownSeparatorElement: {
+        prototype: HTMLUiDropdownSeparatorElement;
+        new (): HTMLUiDropdownSeparatorElement;
+    };
     interface HTMLUiInputElementEventMap {
         "uiInput": string;
         "uiChange": string;
@@ -233,6 +301,9 @@ declare global {
         "ui-card-footer": HTMLUiCardFooterElement;
         "ui-card-header": HTMLUiCardHeaderElement;
         "ui-checkbox": HTMLUiCheckboxElement;
+        "ui-dropdown": HTMLUiDropdownElement;
+        "ui-dropdown-item": HTMLUiDropdownItemElement;
+        "ui-dropdown-separator": HTMLUiDropdownSeparatorElement;
         "ui-input": HTMLUiInputElement;
         "ui-label": HTMLUiLabelElement;
         "ui-link": HTMLUiLinkElement;
@@ -294,6 +365,25 @@ declare namespace LocalJSX {
         "onUiChange"?: (event: UiCheckboxCustomEvent<boolean>) => void;
         "value"?: string;
     }
+    interface UiDropdown {
+        /**
+          * @default 'start'
+         */
+        "align"?: 'start' | 'end';
+        "class"?: string;
+        "onUiOpenChange"?: (event: UiDropdownCustomEvent<boolean>) => void;
+    }
+    interface UiDropdownItem {
+        "class"?: string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        "onUiSelect"?: (event: UiDropdownItemCustomEvent<void>) => void;
+    }
+    interface UiDropdownSeparator {
+        "class"?: string;
+    }
     interface UiInput {
         "class"?: string;
         /**
@@ -349,6 +439,9 @@ declare namespace LocalJSX {
         "ui-card-footer": UiCardFooter;
         "ui-card-header": UiCardHeader;
         "ui-checkbox": UiCheckbox;
+        "ui-dropdown": UiDropdown;
+        "ui-dropdown-item": UiDropdownItem;
+        "ui-dropdown-separator": UiDropdownSeparator;
         "ui-input": UiInput;
         "ui-label": UiLabel;
         "ui-link": UiLink;
@@ -365,6 +458,9 @@ declare module "@stencil/core" {
             "ui-card-footer": LocalJSX.UiCardFooter & JSXBase.HTMLAttributes<HTMLUiCardFooterElement>;
             "ui-card-header": LocalJSX.UiCardHeader & JSXBase.HTMLAttributes<HTMLUiCardHeaderElement>;
             "ui-checkbox": LocalJSX.UiCheckbox & JSXBase.HTMLAttributes<HTMLUiCheckboxElement>;
+            "ui-dropdown": LocalJSX.UiDropdown & JSXBase.HTMLAttributes<HTMLUiDropdownElement>;
+            "ui-dropdown-item": LocalJSX.UiDropdownItem & JSXBase.HTMLAttributes<HTMLUiDropdownItemElement>;
+            "ui-dropdown-separator": LocalJSX.UiDropdownSeparator & JSXBase.HTMLAttributes<HTMLUiDropdownSeparatorElement>;
             "ui-input": LocalJSX.UiInput & JSXBase.HTMLAttributes<HTMLUiInputElement>;
             "ui-label": LocalJSX.UiLabel & JSXBase.HTMLAttributes<HTMLUiLabelElement>;
             "ui-link": LocalJSX.UiLink & JSXBase.HTMLAttributes<HTMLUiLinkElement>;

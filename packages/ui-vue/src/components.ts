@@ -55,6 +55,29 @@ export const UiCheckbox: StencilVueComponent<JSX.UiCheckbox> = /*@__PURE__*/ def
 ]);
 
 
+export const UiDropdown: StencilVueComponent<JSX.UiDropdown> = /*@__PURE__*/ defineContainer<JSX.UiDropdown>('ui-dropdown', undefined, [
+  'class',
+  'align',
+  'uiOpenChange'
+], [
+  'uiOpenChange'
+]);
+
+
+export const UiDropdownItem: StencilVueComponent<JSX.UiDropdownItem> = /*@__PURE__*/ defineContainer<JSX.UiDropdownItem>('ui-dropdown-item', undefined, [
+  'disabled',
+  'class',
+  'uiSelect'
+], [
+  'uiSelect'
+]);
+
+
+export const UiDropdownSeparator: StencilVueComponent<JSX.UiDropdownSeparator> = /*@__PURE__*/ defineContainer<JSX.UiDropdownSeparator>('ui-dropdown-separator', undefined, [
+  'class'
+]);
+
+
 export const UiInput: StencilVueComponent<JSX.UiInput> = /*@__PURE__*/ defineContainer<JSX.UiInput>('ui-input', undefined, [
   'value',
   'type',
