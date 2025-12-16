@@ -11,7 +11,10 @@ export class UiDialogFooter {
 
   render() {
     return (
-      <Host class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-2', this.class)}>
+      <Host
+        data-slot="dialog-footer"
+        class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-2', this.class)}
+      >
         <slot />
       </Host>
     )

@@ -29,6 +29,7 @@ export class UiDropdownItem {
     return (
       <Host>
         <div
+          data-slot="dropdown-item"
           role="menuitem"
           tabIndex={this.disabled ? -1 : 0}
           onClick={this.handleClick}

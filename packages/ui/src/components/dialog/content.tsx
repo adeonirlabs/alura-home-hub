@@ -22,8 +22,9 @@ export class UiDialogContent {
       <Host>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop overlay closes on click */}
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: ESC key handled in ui-dialog root */}
-        <div class="fixed inset-0 z-50 bg-black/80" onClick={this.handleBackdropClick} />
+        <div data-slot="dialog-overlay" class="fixed inset-0 z-50 bg-black/80" onClick={this.handleBackdropClick} />
         <div
+          data-slot="dialog-content"
           role="dialog"
           aria-modal="true"
           class={cn(

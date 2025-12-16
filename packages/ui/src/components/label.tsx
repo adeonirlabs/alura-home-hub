@@ -14,6 +14,7 @@ export class UiLabel {
     return (
       <Host>
         <label
+          data-slot="label"
           htmlFor={this.htmlFor}
           class={cn(
             'font-medium text-sm text-zinc-700 leading-none',

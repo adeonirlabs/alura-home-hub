@@ -11,7 +11,7 @@ export class UiCardHeader {
 
   render() {
     return (
-      <Host class={cn('flex flex-col gap-2 px-6', this.class)}>
+      <Host data-slot="card-header" class={cn('flex flex-col gap-2 px-6', this.class)}>
         <slot />
       </Host>
     )

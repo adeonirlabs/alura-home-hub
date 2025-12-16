@@ -10,6 +10,6 @@ export class UiDropdownSeparator {
   @Prop() class: string
 
   render() {
-    return <Host role="separator" class={cn('my-1 h-px bg-zinc-200', this.class)} />
+    return <Host data-slot="dropdown-separator" role="separator" class={cn('my-1 h-px bg-zinc-200', this.class)} />
   }
 }

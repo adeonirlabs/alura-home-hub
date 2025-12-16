@@ -48,6 +48,7 @@ export class UiCheckbox {
       <Host>
         {/* biome-ignore lint/a11y/useSemanticElements: using button with role="checkbox" for custom styling like reka-ui/radix-ui */}
         <button
+          data-slot="checkbox"
           type="button"
           role="checkbox"
           aria-checked={isIndeterminate ? 'mixed' : isChecked}

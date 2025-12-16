@@ -39,6 +39,7 @@ export class UiTextarea {
     return (
       <Host>
         <textarea
+          data-slot="textarea"
           id={this.textareaId}
           name={this.name}
           value={this.value}

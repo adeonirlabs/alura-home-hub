@@ -61,8 +61,9 @@ export class UiDropdown {
 
   render() {
     return (
-      <Host class={cn('relative inline-block', this.class)}>
+      <Host data-slot="dropdown" class={cn('relative inline-block', this.class)}>
         <button
+          data-slot="dropdown-trigger"
           type="button"
           onClick={this.handleTriggerClick}
           onKeyDown={this.handleTriggerKeydown}
@@ -75,6 +76,7 @@ export class UiDropdown {
 
         {this.isOpen && (
           <div
+            data-slot="dropdown-content"
             class={cn(
               'absolute top-full z-50 mt-2 min-w-56 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg',
               this.align === 'end' && 'right-0',

@@ -11,7 +11,7 @@ export class UiDialogHeader {
 
   render() {
     return (
-      <Host class={cn('flex flex-col gap-2 text-center sm:text-left', this.class)}>
+      <Host data-slot="dialog-header" class={cn('flex flex-col gap-2 text-center sm:text-left', this.class)}>
         <slot />
       </Host>
     )

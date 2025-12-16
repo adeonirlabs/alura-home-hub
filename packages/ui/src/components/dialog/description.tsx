@@ -11,7 +11,7 @@ export class UiDialogDescription {
 
   render() {
     return (
-      <Host class={cn('text-sm text-zinc-500', this.class)}>
+      <Host data-slot="dialog-description" class={cn('text-sm text-zinc-500', this.class)}>
         <slot />
       </Host>
     )

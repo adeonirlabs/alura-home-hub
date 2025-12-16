@@ -46,7 +46,7 @@ export class UiDialog {
 
   render() {
     return (
-      <Host>
+      <Host data-slot="dialog">
         <slot name="trigger" />
         {this.isOpen && <slot />}
       </Host>

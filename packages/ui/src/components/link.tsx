@@ -15,6 +15,7 @@ export class UiLink {
     return (
       <Host>
         <a
+          data-slot="link"
           href={this.href}
           target={this.target}
           rel={this.target === '_blank' ? 'noopener noreferrer' : undefined}

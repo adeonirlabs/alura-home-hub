@@ -45,6 +45,7 @@ export class UiButton {
     return (
       <Host>
         <button
+          data-slot="button"
           type={this.type}
           disabled={this.disabled || this.loading}
           onClick={this.handleClick}

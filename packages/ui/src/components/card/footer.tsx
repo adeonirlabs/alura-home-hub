@@ -11,7 +11,7 @@ export class UiCardFooter {
 
   render() {
     return (
-      <Host class={cn('flex items-center px-6', this.class)}>
+      <Host data-slot="card-footer" class={cn('flex items-center px-6', this.class)}>
         <slot />
       </Host>
     )

@@ -11,7 +11,7 @@ export class UiDialogTitle {
 
   render() {
     return (
-      <Host class={cn('font-semibold text-lg leading-none tracking-tight', this.class)}>
+      <Host data-slot="dialog-title" class={cn('font-semibold text-lg leading-none tracking-tight', this.class)}>
         <slot />
       </Host>
     )

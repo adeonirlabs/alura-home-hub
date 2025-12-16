@@ -39,6 +39,7 @@ export class UiInput {
     return (
       <Host>
         <input
+          data-slot="input"
           id={this.inputId}
           type={this.type}
           name={this.name}

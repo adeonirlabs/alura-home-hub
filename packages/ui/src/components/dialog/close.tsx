@@ -27,6 +27,7 @@ export class UiDialogClose {
     return (
       <Host>
         <button
+          data-slot="dialog-close"
           type="button"
           onClick={this.handleClick}
           onKeyDown={this.handleKeydown}

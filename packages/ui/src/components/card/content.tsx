@@ -11,7 +11,7 @@ export class UiCardContent {
 
   render() {
     return (
-      <Host class={cn('px-6', this.class)}>
+      <Host data-slot="card-content" class={cn('px-6', this.class)}>
         <slot />
       </Host>
     )
