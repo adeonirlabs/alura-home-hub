@@ -1,3 +1,15 @@
 :host {
   display: contents;
 }
+
+button:hover {
+  @apply opacity-100;
+}
+
+button:focus-visible {
+  @apply outline-none ring-2 ring-zinc-950 ring-offset-2;
+}
+
+button:disabled {
+  @apply pointer-events-none;
+}

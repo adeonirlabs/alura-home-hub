@@ -1,3 +1,15 @@
 :host {
-  display: contents;
+  display: block;
+}
+
+div:hover {
+  @apply bg-zinc-200;
+}
+
+div:focus-visible {
+  @apply bg-zinc-200;
+}
+
+div[data-disabled] {
+  @apply pointer-events-none opacity-50;
 }

@@ -24,10 +24,10 @@ export class UiButton {
 
   private getVariantClasses(): string {
     const variants = {
-      primary: 'bg-indigo-500 text-white hover:bg-indigo-400',
-      secondary: 'bg-zinc-200 text-zinc-900 hover:bg-zinc-300',
-      outline: 'border border-indigo-500 text-indigo-500 hover:bg-indigo-50',
-      ghost: 'text-indigo-500 hover:bg-indigo-50',
+      primary: 'bg-indigo-500 text-white',
+      secondary: 'bg-zinc-200 text-zinc-900',
+      outline: 'border border-indigo-500 text-indigo-500',
+      ghost: 'text-indigo-500',
     }
     return variants[this.variant]
   }
@@ -46,13 +46,12 @@ export class UiButton {
       <Host>
         <button
           data-slot="button"
+          data-variant={this.variant}
           type={this.type}
           disabled={this.disabled || this.loading}
           onClick={this.handleClick}
           class={cn(
-            'inline-flex cursor-pointer items-center justify-center rounded-md font-medium shadow-sm transition-shadow',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2',
-            'disabled:cursor-not-allowed disabled:opacity-50',
+            'inline-flex cursor-pointer items-center justify-center rounded-md font-medium shadow-sm transition-all',
             this.getVariantClasses(),
             this.getSizeClasses(),
             this.class,

@@ -1,3 +1,27 @@
 :host {
-  display: contents;
+  display: block;
+}
+
+button:focus-visible {
+  @apply outline-none ring-2 ring-indigo-500/50 ring-offset-2;
+}
+
+button:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+button[data-variant="primary"]:hover:not(:disabled) {
+  @apply bg-indigo-400;
+}
+
+button[data-variant="secondary"]:hover:not(:disabled) {
+  @apply bg-zinc-300;
+}
+
+button[data-variant="outline"]:hover:not(:disabled) {
+  @apply bg-indigo-50;
+}
+
+button[data-variant="ghost"]:hover:not(:disabled) {
+  @apply bg-indigo-50;
 }

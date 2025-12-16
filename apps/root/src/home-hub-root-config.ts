@@ -1,9 +1,6 @@
-import { defineCustomElements } from '@home-hub/ui/loader'
 import { authStore, getUserHash } from '@home-hub/utils'
 import { navigateToUrl, registerApplication, start } from 'single-spa'
 import { constructApplications, constructLayoutEngine, constructRoutes } from 'single-spa-layout'
-
-defineCustomElements()
 
 const routes = constructRoutes(document.querySelector('#single-spa-layout') as HTMLTemplateElement)
 

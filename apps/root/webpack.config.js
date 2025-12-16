@@ -5,6 +5,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const PORTS = {
   root: 9000,
   utils: 9001,
+  ui: 9006,
   auth: 9002,
   sidebar: 9003,
   dashboard: 9004,

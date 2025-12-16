@@ -34,11 +34,9 @@ export class UiDropdownItem {
           tabIndex={this.disabled ? -1 : 0}
           onClick={this.handleClick}
           onKeyDown={this.handleKeydown}
+          data-disabled={this.disabled ? '' : undefined}
           class={cn(
             'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors',
-            'hover:bg-zinc-200',
-            'focus-visible:bg-zinc-200',
-            this.disabled && 'pointer-events-none opacity-50',
             this.class,
           )}
         >

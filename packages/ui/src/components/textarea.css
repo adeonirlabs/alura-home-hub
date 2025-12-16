@@ -1,3 +1,15 @@
 :host {
-  display: contents;
+  display: block;
+}
+
+textarea::placeholder {
+  @apply text-zinc-500;
+}
+
+textarea:focus-visible {
+  @apply outline-none ring-2 ring-indigo-500/50 ring-offset-2;
+}
+
+textarea:disabled {
+  @apply cursor-not-allowed opacity-50;
 }

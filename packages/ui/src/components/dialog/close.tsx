@@ -32,13 +32,7 @@ export class UiDialogClose {
           onClick={this.handleClick}
           onKeyDown={this.handleKeydown}
           aria-label="Close dialog"
-          class={cn(
-            'absolute top-4 right-4 rounded-sm opacity-70 transition-opacity',
-            'hover:opacity-100',
-            'focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:ring-offset-2',
-            'disabled:pointer-events-none',
-            this.class,
-          )}
+          class={cn('absolute top-4 right-4 rounded-sm opacity-70 transition-opacity', this.class)}
         >
           <span class="size-4 [&>svg]:size-full" innerHTML={X} />
         </button>

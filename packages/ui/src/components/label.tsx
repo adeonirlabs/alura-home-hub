@@ -16,11 +16,7 @@ export class UiLabel {
         <label
           data-slot="label"
           htmlFor={this.htmlFor}
-          class={cn(
-            'font-medium text-sm text-zinc-700 leading-none',
-            'peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
-            this.class,
-          )}
+          class={cn('font-medium text-sm text-zinc-700 leading-none', this.class)}
         >
           <slot />
         </label>

@@ -59,11 +59,7 @@ export class UiCheckbox {
           onClick={this.handleClick}
           onKeyDown={this.handleKeyDown}
           class={cn(
-            'peer inline-flex size-4 shrink-0 items-center justify-center rounded border border-zinc-300 shadow-sm transition-shadow',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2',
-            'disabled:cursor-not-allowed disabled:opacity-50',
-            'data-[state=checked]:border-indigo-500 data-[state=checked]:bg-indigo-500 data-[state=checked]:text-white',
-            'data-[state=indeterminate]:border-indigo-500 data-[state=indeterminate]:bg-indigo-500 data-[state=indeterminate]:text-white',
+            'peer inline-flex size-4 shrink-0 items-center justify-center rounded border border-zinc-300 shadow-sm transition-all',
             this.class,
           )}
         >

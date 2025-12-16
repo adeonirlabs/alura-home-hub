@@ -2,7 +2,7 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "start": {
-      "dependsOn": ["@home-hub/utils#build"],
+      "dependsOn": ["@home-hub/utils#build", "@home-hub/ui#build"],
       "persistent": true,
       "cache": false
     },

@@ -1,9 +1,23 @@
 import type { Config } from '@stencil/core'
 import { reactOutputTarget } from '@stencil/react-output-target'
 import { vueOutputTarget } from '@stencil/vue-output-target'
+import { postcss } from '@stencil-community/postcss'
+import tailwindcss from '@tailwindcss/postcss'
+import postcssImport from 'postcss-import'
 
 export const config: Config = {
   namespace: 'home-hub-ui',
+  plugins: [
+    postcss({
+      plugins: [postcssImport(), tailwindcss()],
+      injectGlobalPaths: ['src/styles.css'],
+    }),
+  ],
+  devServer: {
+    port: 9006,
+    openBrowser: false,
+    reloadStrategy: 'pageReload',
+  },
   outputTargets: [
     {
       type: 'dist-custom-elements',
