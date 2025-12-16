@@ -1,5 +1,5 @@
 import { Component, Event, type EventEmitter, Host, h, Prop } from '@stencil/core'
-import X from 'lucide-static/icons/x.svg?raw'
+import X from 'lucide-static/icons/x.svg'
 import { cn } from '../../utils/cn'
 
 @Component({
@@ -34,7 +34,7 @@ export class UiDialogClose {
           aria-label="Close dialog"
           class={cn('absolute top-4 right-4 rounded-sm opacity-70 transition-opacity', this.class)}
         >
-          <span class="size-4 [&>svg]:size-full" innerHTML={X} />
+          <span class="size-4" innerHTML={X} />
         </button>
       </Host>
     )

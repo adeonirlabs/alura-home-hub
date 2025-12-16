@@ -4,6 +4,7 @@ import { vueOutputTarget } from '@stencil/vue-output-target'
 import { postcss } from '@stencil-community/postcss'
 import tailwindcss from '@tailwindcss/postcss'
 import postcssImport from 'postcss-import'
+import { inlineSvg } from 'stencil-inline-svg'
 
 export const config: Config = {
   namespace: 'home-hub-ui',
@@ -12,6 +13,7 @@ export const config: Config = {
       plugins: [postcssImport(), tailwindcss()],
       injectGlobalPaths: ['src/styles.css'],
     }),
+    inlineSvg(),
   ],
   devServer: {
     port: 9006,

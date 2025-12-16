@@ -14,3 +14,7 @@ button[data-state="checked"],
 button[data-state="indeterminate"] {
   @apply border-indigo-500 bg-indigo-500 text-white;
 }
+
+span svg {
+  @apply size-full stroke-3;
+}

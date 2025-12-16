@@ -1,6 +1,6 @@
 import { Component, Event, type EventEmitter, Host, h, Prop } from '@stencil/core'
-import Check from 'lucide-static/icons/check.svg?raw'
-import Minus from 'lucide-static/icons/minus.svg?raw'
+import Check from 'lucide-static/icons/check.svg'
+import Minus from 'lucide-static/icons/minus.svg'
 import { cn } from '../utils/cn'
 
 export type CheckboxState = 'checked' | 'unchecked' | 'indeterminate'
@@ -63,8 +63,8 @@ export class UiCheckbox {
             this.class,
           )}
         >
-          {isChecked && <span class="size-3 [&>svg]:size-full [&>svg]:stroke-3" innerHTML={Check} />}
-          {isIndeterminate && <span class="size-3 [&>svg]:size-full [&>svg]:stroke-3" innerHTML={Minus} />}
+          {isChecked && <span class="size-3" innerHTML={Check} />}
+          {isIndeterminate && <span class="size-3" innerHTML={Minus} />}
         </button>
         {this.name && <input type="hidden" name={this.name} value={this.checked ? this.value || 'on' : ''} />}
       </Host>

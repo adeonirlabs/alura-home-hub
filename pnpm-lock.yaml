@@ -500,6 +500,9 @@ importers:
       postcss-import:
         specifier: 16.1.1
         version: 16.1.1(postcss@8.5.6)
+      stencil-inline-svg:
+        specifier: 1.1.0
+        version: 1.1.0
       stencil-tailwind-plugin:
         specifier: 2.0.5
         version: 2.0.5(@tailwindcss/postcss@4.1.18)(jiti@2.6.1)(tailwindcss@4.1.18)(typescript@5.9.3)
@@ -4383,6 +4386,9 @@ packages:
   statuses@2.0.2:
     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
     engines: {node: '>= 0.8'}
+
+  stencil-inline-svg@1.1.0:
+    resolution: {integrity: sha512-couT89xzsoycwHOIAgnl3WBpXaVRQ3ZlUBINo7HsT/AtWaFW9cxGlAzsK2JzkzxK7yUuoeIpdH2fNlvuH06DRg==}
 
   stencil-tailwind-plugin@2.0.5:
     resolution: {integrity: sha512-hDwjhbYiv9eAKnuHDMxlTRt6vfdodQxask7wiFRVCdtoYLHitVL5PusOPpixAluH4ae8JDHU1YXWolNOK5IOiw==}
@@ -8766,6 +8772,8 @@ snapshots:
   statuses@2.0.1: {}
 
   statuses@2.0.2: {}
+
+  stencil-inline-svg@1.1.0: {}
 
   stencil-tailwind-plugin@2.0.5(@tailwindcss/postcss@4.1.18)(jiti@2.6.1)(tailwindcss@4.1.18)(typescript@5.9.3):
     dependencies:

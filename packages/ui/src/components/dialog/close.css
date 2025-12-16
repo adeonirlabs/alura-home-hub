@@ -13,3 +13,7 @@ button:focus-visible {
 button:disabled {
   @apply pointer-events-none;
 }
+
+span svg {
+  @apply size-full stroke-3;
+}
