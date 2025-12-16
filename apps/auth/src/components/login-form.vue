@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { z } from 'zod'
 import { authStore, toast } from '@home-hub/utils'
-import { Button, Checkbox, Input, Label, Link } from './ui'
+import { UiButton, UiCheckbox, UiInput, UiLabel, UiLink } from '@home-hub/ui-vue'
 
 const email = ref('')
 const password = ref('')
@@ -41,45 +41,45 @@ function handleSubmit() {
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-6">
     <div class="space-y-2">
-      <Label for="email">Email</Label>
-      <Input
-        id="email"
-        v-model="email"
+      <UiLabel html-for="email">Email</UiLabel>
+      <UiInput
+        input-id="email"
+        :value="email"
+        @ui-input="email = $event.detail"
         type="email"
         placeholder="you@example.com"
-        autocomplete="email"
-        :class="{ 'border-red-500': errors.email }"
+        :class="errors.email ? 'border-red-500' : ''"
       />
       <p v-if="errors.email" class="-mt-1 text-xs text-red-500">{{ errors.email }}</p>
     </div>
 
     <div class="space-y-2">
-      <Label for="password">Password</Label>
-      <Input
-        id="password"
-        v-model="password"
+      <UiLabel html-for="password">Password</UiLabel>
+      <UiInput
+        input-id="password"
+        :value="password"
+        @ui-input="password = $event.detail"
         type="password"
         placeholder="Enter your password"
-        autocomplete="current-password"
-        :class="{ 'border-red-500': errors.password }"
+        :class="errors.password ? 'border-red-500' : ''"
       />
       <p v-if="errors.password" class="-mt-1 text-xs text-red-500">{{ errors.password }}</p>
     </div>
 
     <div class="flex items-center justify-between">
       <div class="flex items-center space-x-2">
-        <Checkbox id="remember" v-model="rememberMe" />
-        <Label for="remember">Remember me</Label>
+        <UiCheckbox :checked="rememberMe" @ui-change="rememberMe = $event.detail" />
+        <UiLabel>Remember me</UiLabel>
       </div>
 
-      <Link href="/forgot-password" class="text-sm">Forgot password?</Link>
+      <UiLink href="/forgot-password" class="text-sm">Forgot password?</UiLink>
     </div>
 
-    <Button type="submit">Sign in</Button>
+    <UiButton type="submit" class="w-full">Sign in</UiButton>
 
     <p class="text-center text-sm">
       Don't have an account?
-      <Link href="#" @click.prevent="$emit('switch')">Sign up</Link>
+      <UiLink href="#" @click.prevent="$emit('switch')">Sign up</UiLink>
     </p>
   </form>
 </template>

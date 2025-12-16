@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { z } from 'zod'
 import { authStore, toast } from '@home-hub/utils'
-import { Button, Input, Label, Link } from './ui'
+import { UiButton, UiInput, UiLabel, UiLink } from '@home-hub/ui-vue'
 
 const username = ref('')
 const email = ref('')
@@ -53,49 +53,49 @@ function handleSubmit() {
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-6">
     <div class="space-y-2">
-      <Label for="username">Username</Label>
-      <Input
-        id="username"
-        v-model="username"
+      <UiLabel html-for="username">Username</UiLabel>
+      <UiInput
+        input-id="username"
+        :value="username"
+        @ui-input="username = $event.detail"
         type="text"
         placeholder="johndoe"
-        autocomplete="username"
-        :class="{ 'border-red-500': errors.username }"
+        :class="errors.username ? 'border-red-500' : ''"
       />
       <p v-if="errors.username" class="-mt-1 text-xs text-red-500">{{ errors.username }}</p>
     </div>
 
     <div class="space-y-2">
-      <Label for="email">Email</Label>
-      <Input
-        id="email"
-        v-model="email"
+      <UiLabel html-for="email">Email</UiLabel>
+      <UiInput
+        input-id="email"
+        :value="email"
+        @ui-input="email = $event.detail"
         type="email"
         placeholder="you@example.com"
-        autocomplete="email"
-        :class="{ 'border-red-500': errors.email }"
+        :class="errors.email ? 'border-red-500' : ''"
       />
       <p v-if="errors.email" class="-mt-1 text-xs text-red-500">{{ errors.email }}</p>
     </div>
 
     <div class="space-y-2">
-      <Label for="password">Password</Label>
-      <Input
-        id="password"
-        v-model="password"
+      <UiLabel html-for="password">Password</UiLabel>
+      <UiInput
+        input-id="password"
+        :value="password"
+        @ui-input="password = $event.detail"
         type="password"
         placeholder="Create a password"
-        autocomplete="new-password"
-        :class="{ 'border-red-500': errors.password }"
+        :class="errors.password ? 'border-red-500' : ''"
       />
       <p v-if="errors.password" class="-mt-1 text-xs text-red-500">{{ errors.password }}</p>
     </div>
 
-    <Button type="submit">Create account</Button>
+    <UiButton type="submit" class="w-full">Create account</UiButton>
 
     <p class="text-center text-sm">
       Already have an account?
-      <Link href="#" @click.prevent="$emit('switch')">Sign in</Link>
+      <UiLink href="#" @click.prevent="$emit('switch')">Sign in</UiLink>
     </p>
   </form>
 </template>

@@ -12,6 +12,8 @@
     "lint": "oxlint src && prettier --write 'src/**/*.vue'"
   },
   "dependencies": {
+    "@home-hub/ui": "workspace:*",
+    "@home-hub/ui-vue": "workspace:*",
     "@home-hub/utils": "workspace:*",
     "@vueuse/core": "14.1.0",
     "clsx": "2.1.1",

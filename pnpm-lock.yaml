@@ -26,6 +26,12 @@ importers:
 
   apps/auth:
     dependencies:
+      '@home-hub/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@home-hub/ui-vue':
+        specifier: workspace:*
+        version: link:../../packages/ui-vue
       '@home-hub/utils':
         specifier: workspace:*
         version: link:../utils
