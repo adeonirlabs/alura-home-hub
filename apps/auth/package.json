@@ -18,7 +18,6 @@
     "@vueuse/core": "14.1.0",
     "clsx": "2.1.1",
     "lucide-vue-next": "0.561.0",
-    "reka-ui": "2.6.1",
     "single-spa": "6.0.3",
     "single-spa-vue": "3.0.1",
     "tailwind-merge": "3.4.0",
