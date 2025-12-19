@@ -314,6 +314,9 @@ importers:
 
   apps/sidebar:
     dependencies:
+      '@home-hub/ui-react':
+        specifier: workspace:*
+        version: link:../../packages/ui-react
       '@home-hub/utils':
         specifier: workspace:*
         version: link:../utils

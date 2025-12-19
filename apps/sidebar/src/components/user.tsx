@@ -1,8 +1,8 @@
+import { UiDropdown, UiDropdownItem, UiDropdownSeparator } from '@home-hub/ui-react'
 import type { LucideIcon } from 'lucide-react'
 import { MoreVertical, User as UserIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Fragment } from 'react/jsx-runtime'
-import { DropdownMenu } from '~/components/ui/dropdown'
 import { cn } from '~/lib/utils'
 
 type MenuItem = {
@@ -68,47 +68,41 @@ function ExpandedContent({ user }: { user: UserData }) {
 export function User({ user, items, collapsed }: UserProps) {
   return (
     <div className="flex h-12 w-full items-center">
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger asChild>
-          <button
-            className={cn(
-              'flex cursor-pointer items-center rounded-md outline-0 transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
-              collapsed ? 'justify-center' : 'w-full',
-            )}
-            type="button"
-          >
-            <AnimatePresence mode="wait">
-              {collapsed ? <CollapsedContent /> : <ExpandedContent user={user} />}
-            </AnimatePresence>
-          </button>
-        </DropdownMenu.Trigger>
+      <UiDropdown align="end" customClass={collapsed ? '' : 'w-full'} side="right">
+        <div
+          className={cn(
+            'flex cursor-pointer items-center rounded-md transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
+            collapsed ? 'justify-center' : 'w-full',
+          )}
+          slot="trigger"
+        >
+          <AnimatePresence mode="wait">
+            {collapsed ? <CollapsedContent /> : <ExpandedContent user={user} />}
+          </AnimatePresence>
+        </div>
 
-        <DropdownMenu.Portal>
-          <DropdownMenu.Content align="end" side="right">
-            <div className="flex items-center gap-2 border-zinc-200 border-b p-2">
-              <img alt={user.name} className="size-8 rounded-md" src={user.avatar} />
-              <div className="flex flex-col">
-                <span className="font-medium text-sm">{user.name}</span>
-                <span className="text-xs text-zinc-400">{user.email}</span>
-              </div>
+        <div slot="content">
+          <div className="flex items-center gap-2 border-zinc-200 border-b p-2">
+            <img alt={user.name} className="size-8 rounded-md" src={user.avatar} />
+            <div className="flex flex-col">
+              <span className="font-medium text-sm">{user.name}</span>
+              <span className="text-xs text-zinc-400">{user.email}</span>
             </div>
+          </div>
 
-            <div className="flex flex-col pt-1">
-              {items.map((item) => (
-                <Fragment key={`user-${item.title}`}>
-                  {item.separator && <DropdownMenu.Separator />}
-                  <div>
-                    <DropdownMenu.Item className="hover:[&_svg]:text-indigo-500" onSelect={item.onClick}>
-                      <item.icon className="pointer-events-none size-4 shrink-0 text-zinc-600" />
-                      {item.title}
-                    </DropdownMenu.Item>
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-          </DropdownMenu.Content>
-        </DropdownMenu.Portal>
-      </DropdownMenu.Root>
+          <div className="flex flex-col pt-1">
+            {items.map((item) => (
+              <Fragment key={`user-${item.title}`}>
+                {item.separator && <UiDropdownSeparator />}
+                <UiDropdownItem className="hover:[&_svg]:text-indigo-500" onUiSelect={item.onClick}>
+                  <item.icon className="pointer-events-none size-4 shrink-0 text-zinc-600" />
+                  {item.title}
+                </UiDropdownItem>
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      </UiDropdown>
     </div>
   )
 }
