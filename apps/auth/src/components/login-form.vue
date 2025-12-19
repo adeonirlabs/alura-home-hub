@@ -39,43 +39,43 @@ function handleSubmit() {
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit" class="space-y-6">
-    <div class="space-y-2">
+  <form @submit.prevent="handleSubmit" class="flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
       <UiLabel html-for="email">Email</UiLabel>
       <UiInput
-        input-id="email"
-        :value="email"
-        @ui-input="email = $event.detail"
+        element-id="email"
         type="email"
         placeholder="you@example.com"
-        :class="errors.email ? 'border-red-500' : ''"
+        @uiInput="email = $event.detail"
+        :value="email"
+        :custom-class="errors.email ? 'border-red-500' : ''"
       />
       <p v-if="errors.email" class="-mt-1 text-xs text-red-500">{{ errors.email }}</p>
     </div>
 
-    <div class="space-y-2">
+    <div class="flex flex-col gap-2">
       <UiLabel html-for="password">Password</UiLabel>
       <UiInput
-        input-id="password"
-        :value="password"
-        @ui-input="password = $event.detail"
+        element-id="password"
         type="password"
         placeholder="Enter your password"
-        :class="errors.password ? 'border-red-500' : ''"
+        @uiInput="password = $event.detail"
+        :value="password"
+        :custom-class="errors.password ? 'border-red-500' : ''"
       />
       <p v-if="errors.password" class="-mt-1 text-xs text-red-500">{{ errors.password }}</p>
     </div>
 
     <div class="flex items-center justify-between">
-      <div class="flex items-center space-x-2">
-        <UiCheckbox :checked="rememberMe" @ui-change="rememberMe = $event.detail" />
+      <div class="flex items-center gap-2">
+        <UiCheckbox @uiChange="rememberMe = $event.detail" :checked="rememberMe" />
         <UiLabel>Remember me</UiLabel>
       </div>
 
-      <UiLink href="/forgot-password" class="text-sm">Forgot password?</UiLink>
+      <UiLink href="/forgot-password" custom-class="text-sm">Forgot password?</UiLink>
     </div>
 
-    <UiButton type="submit" class="w-full">Sign in</UiButton>
+    <UiButton type="submit" custom-class="w-full">Sign in</UiButton>
 
     <p class="text-center text-sm">
       Don't have an account?

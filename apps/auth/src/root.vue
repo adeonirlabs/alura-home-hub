@@ -13,7 +13,7 @@ function toggleView() {
 
 <template>
   <div class="flex min-h-screen items-center justify-center p-8">
-    <UiCard class="w-full max-w-lg">
+    <UiCard custom-class="w-full max-w-lg">
       <UiCardHeader>
         <div data-slot="card-title" class="flex flex-col gap-4 font-semibold leading-none">
           <div class="inline-flex">
