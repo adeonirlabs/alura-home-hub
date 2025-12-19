@@ -35,7 +35,7 @@ Single-SPA micro-frontend architecture with shared dependencies loaded from CDN.
 | Root Config | 9000 | Orchestrates micro-frontends via import maps |
 | Utils | 9001 | Shared utilities and state management |
 | Auth | 9002 | Vue micro-frontend with Tailwind CSS |
-| Sidebar | 9003 | React micro-frontend with Tailwind CSS, Radix UI, Framer Motion |
+| Sidebar | 9003 | React micro-frontend with Tailwind CSS, Framer Motion |
 | Dashboard | 9004 | React micro-frontend with Tailwind CSS |
 | Toast Center | 9005 | React parcel for toast notifications (Sonner) |
 
@@ -45,6 +45,56 @@ Ports are defined in each MFE's `webpack.config.js`. The root config has a `PORT
 
 - `apps/` - Full micro-frontend applications (auth, sidebar, dashboard, utils, root)
 - `parcels/` - Single-SPA parcels (toast-center) - globally mounted components
+- `packages/` - Shared packages (ui, ui-react, ui-vue)
+
+### Design System (@home-hub/ui)
+
+The design system provides shared UI components built with StencilJS, with auto-generated React and Vue wrappers.
+
+**Packages:**
+- `@home-hub/ui` - StencilJS web components (source of truth)
+- `@home-hub/ui-react` - React wrappers for use in React MFEs
+- `@home-hub/ui-vue` - Vue wrappers for use in Vue MFEs
+
+**Available Components:**
+- `ui-button` - Button with variants (primary, secondary, outline, ghost) and sizes
+- `ui-input` - Text input with form support
+- `ui-label` - Form label
+- `ui-textarea` - Multi-line text input
+- `ui-checkbox` - Checkbox with indeterminate state
+- `ui-link` - Link with hover/focus styles
+- `ui-card`, `ui-card-header`, `ui-card-content`, `ui-card-footer` - Card compound component
+- `ui-dropdown`, `ui-dropdown-item`, `ui-dropdown-separator` - Dropdown menu
+- `ui-dialog`, `ui-dialog-content`, `ui-dialog-header`, `ui-dialog-title`, `ui-dialog-description`, `ui-dialog-footer`, `ui-dialog-close` - Dialog/modal
+
+**Usage in React MFEs:**
+```tsx
+import { UiButton, UiInput, UiCard, UiCardContent } from '@home-hub/ui-react'
+
+<UiCard>
+  <UiCardContent>
+    <UiInput placeholder="Email" onUiInput={(e) => setValue(e.detail)} />
+    <UiButton variant="primary" onUiClick={handleSubmit}>Submit</UiButton>
+  </UiCardContent>
+</UiCard>
+```
+
+**Usage in Vue MFEs:**
+```vue
+<script setup>
+import { UiButton, UiInput } from '@home-hub/ui-vue'
+</script>
+
+<template>
+  <UiInput v-model="email" placeholder="Email" />
+  <UiButton variant="primary" @ui-click="handleSubmit">Submit</UiButton>
+</template>
+```
+
+**Props and Events:**
+- Props use camelCase: `customClass`, `inputId`, `htmlFor`
+- Events are prefixed with `ui`: `onUiClick`, `onUiInput`, `onUiChange`, `onUiSelect`
+- Use `slot="trigger"` and `slot="content"` for dropdown/dialog slots
 
 ### Utility Module (@home-hub/utils)
 
