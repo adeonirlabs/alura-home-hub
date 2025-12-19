@@ -104,6 +104,10 @@ export namespace Components {
         "close": () => Promise<void>;
         "customClass": string;
         "open": () => Promise<void>;
+        /**
+          * @default 'bottom'
+         */
+        "side": 'top' | 'bottom' | 'left' | 'right';
         "toggle": () => Promise<void>;
     }
     interface UiDropdownItem {
@@ -533,6 +537,10 @@ declare namespace LocalJSX {
         "attrs"?: Record<string, unknown>;
         "customClass"?: string;
         "onOpenChange"?: (event: UiDropdownCustomEvent<boolean>) => void;
+        /**
+          * @default 'bottom'
+         */
+        "side"?: 'top' | 'bottom' | 'left' | 'right';
     }
     interface UiDropdownItem {
         "attrs"?: Record<string, unknown>;

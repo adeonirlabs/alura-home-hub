@@ -2,14 +2,10 @@
   display: block;
 }
 
-div:hover {
-  @apply bg-zinc-200;
+[data-slot="dropdown-item"]:hover {
+  @apply bg-zinc-100;
 }
 
-div:focus-visible {
-  @apply bg-zinc-200;
-}
-
-div[data-disabled] {
-  @apply pointer-events-none opacity-50;
+[data-slot="dropdown-item"]:focus-visible {
+  @apply bg-zinc-100;
 }

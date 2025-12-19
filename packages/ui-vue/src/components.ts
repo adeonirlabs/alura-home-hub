@@ -112,6 +112,7 @@ export const UiDialogTitle: StencilVueComponent<JSX.UiDialogTitle> = /*@__PURE__
 
 export const UiDropdown: StencilVueComponent<JSX.UiDropdown> = /*@__PURE__*/ defineContainer<JSX.UiDropdown>('ui-dropdown', undefined, [
   'align',
+  'side',
   'customClass',
   'attrs',
   'openChange'

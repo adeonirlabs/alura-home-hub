@@ -12,6 +12,7 @@ export class UiDropdown {
   @State() isOpen: boolean = false
 
   @Prop() align: 'start' | 'end' = 'start'
+  @Prop() side: 'top' | 'bottom' | 'left' | 'right' = 'bottom'
   @Prop() customClass: string
   @Prop() attrs?: Record<string, unknown>
 
@@ -60,12 +61,22 @@ export class UiDropdown {
     }
   }
 
+  connectedCallback() {
+    this.el.addEventListener('uiSelect', this.handleItemSelect)
+  }
+
   disconnectedCallback() {
     window.removeEventListener('click', this.handleClickOutside)
     window.removeEventListener('keydown', this.handleKeydown)
+    this.el.removeEventListener('uiSelect', this.handleItemSelect)
   }
 
-  private handleTriggerClick = () => {
+  private handleItemSelect = () => {
+    this.close()
+  }
+
+  private handleTriggerClick = (event: MouseEvent) => {
+    event.stopPropagation()
     this.toggle()
   }
 
@@ -76,6 +87,24 @@ export class UiDropdown {
     }
   }
 
+  private getPositionClasses(): string {
+    const positions = {
+      top: 'bottom-full mb-2',
+      bottom: 'top-full mt-2',
+      left: 'right-full mr-2',
+      right: 'left-full ml-2',
+    }
+
+    const alignClasses = {
+      top: this.align === 'end' ? 'right-0' : 'left-0',
+      bottom: this.align === 'end' ? 'right-0' : 'left-0',
+      left: this.align === 'end' ? 'bottom-0' : 'top-0',
+      right: this.align === 'end' ? 'bottom-0' : 'top-0',
+    }
+
+    return cn(positions[this.side], alignClasses[this.side])
+  }
+
   render() {
     return (
       <Host class={cn('relative inline-block', this.customClass)} data-slot="dropdown">
@@ -83,7 +112,7 @@ export class UiDropdown {
           {...this.attrs}
           aria-expanded={this.isOpen ? 'true' : 'false'}
           aria-haspopup="menu"
-          class="appearance-none border-none bg-transparent p-0"
+          class="w-full appearance-none border-none bg-transparent p-0"
           data-slot="dropdown-trigger"
           onClick={this.handleTriggerClick}
           onKeyDown={this.handleTriggerKeydown}
@@ -92,18 +121,16 @@ export class UiDropdown {
           <slot name="trigger" />
         </button>
 
-        {this.isOpen && (
-          <div
-            class={cn(
-              'absolute top-full z-50 mt-2 min-w-56 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg',
-              this.align === 'end' && 'right-0',
-              this.align === 'start' && 'left-0',
-            )}
-            data-slot="dropdown-content"
-          >
-            <slot name="content" />
-          </div>
-        )}
+        <div
+          class={cn(
+            'absolute z-50 min-w-56 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg',
+            this.getPositionClasses(),
+            !this.isOpen && 'hidden',
+          )}
+          data-slot="dropdown-content"
+        >
+          <slot name="content" />
+        </div>
       </Host>
     )
   }

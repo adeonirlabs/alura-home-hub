@@ -2,18 +2,18 @@
   display: contents;
 }
 
-button:hover {
+[data-slot="dialog-close"]:hover {
   @apply opacity-100;
 }
 
-button:focus-visible {
+[data-slot="dialog-close"]:focus-visible {
   @apply outline-none ring-2 ring-zinc-950 ring-offset-2;
 }
 
-button:disabled {
+[data-slot="dialog-close"]:disabled {
   @apply pointer-events-none;
 }
 
-span svg {
+[data-slot="dialog-close"] span svg {
   @apply size-full stroke-3;
 }
