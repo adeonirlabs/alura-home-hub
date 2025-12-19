@@ -1,7 +1,7 @@
+import { UiButton, UiInput, UiLabel, UiTextarea } from '@home-hub/ui-react'
 import { authStore, toast } from '@home-hub/utils'
 import { useCallback, useMemo, useState } from 'react'
 import { z } from 'zod'
-import { Button, Input, Label, Textarea } from '~/components/ui'
 import { useUser } from '~/hooks/use-auth'
 import { useNavigation } from '~/hooks/use-navigation'
 
@@ -39,8 +39,8 @@ export function ProfileForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = useCallback(
-    (field: keyof ProfileFormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setFormData((prev) => ({ ...prev, [field]: e.target.value }))
+    (field: keyof ProfileFormData) => (value: string) => {
+      setFormData((prev) => ({ ...prev, [field]: value }))
       setErrors((prev) => ({ ...prev, [field]: undefined }))
     },
     [],
@@ -71,7 +71,7 @@ export function ProfileForm() {
       lastName: result.data.lastName,
       bio: result.data.bio || '',
       phone: result.data.phone || '',
-      avatar: result.data.avatar ?? '',
+      avatar: result.data.avatar || '',
     }
 
     authStore.getState().updateProfile(updates)
@@ -80,90 +80,95 @@ export function ProfileForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
+    <form className="flex max-w-3xl flex-col gap-6" onSubmit={handleSubmit}>
       <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label htmlFor="firstName">First Name</Label>
-          <Input
-            id="firstName"
+        <div className="flex flex-col gap-2">
+          <UiLabel htmlFor="firstName">First Name</UiLabel>
+          <UiInput
+            customClass={errors.firstName ? 'border-red-500' : ''}
+            elementId="firstName"
+            onUiInput={(e) => handleChange('firstName')(e.detail)}
+            placeholder="Enter your first name"
             type="text"
             value={formData.firstName}
-            onChange={handleChange('firstName')}
-            placeholder="Enter your first name"
           />
           {errors.firstName && <p className="text-red-500 text-sm">{errors.firstName}</p>}
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="lastName">Last Name</Label>
-          <Input
-            id="lastName"
+        <div className="flex flex-col gap-2">
+          <UiLabel htmlFor="lastName">Last Name</UiLabel>
+          <UiInput
+            customClass={errors.lastName ? 'border-red-500' : ''}
+            elementId="lastName"
+            onUiInput={(e) => handleChange('lastName')(e.detail)}
+            placeholder="Enter your last name"
             type="text"
             value={formData.lastName}
-            onChange={handleChange('lastName')}
-            placeholder="Enter your last name"
           />
           {errors.lastName && <p className="text-red-500 text-sm">{errors.lastName}</p>}
         </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="phone">Phone</Label>
-        <Input
-          id="phone"
+      <div className="flex flex-col gap-2">
+        <UiLabel htmlFor="phone">Phone</UiLabel>
+        <UiInput
+          customClass={errors.phone ? 'border-red-500' : ''}
+          elementId="phone"
+          onUiInput={(e) => handleChange('phone')(e.detail)}
+          placeholder="+55 47 99999-9999"
           type="tel"
           value={formData.phone}
-          onChange={handleChange('phone')}
-          placeholder="+55 47 99999-9999"
         />
         {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="bio">Bio</Label>
-        <Textarea
-          id="bio"
-          value={formData.bio}
-          onChange={handleChange('bio')}
+      <div className="flex flex-col gap-2">
+        <UiLabel htmlFor="bio">Bio</UiLabel>
+        <UiTextarea
+          customClass={errors.bio ? 'border-red-500' : ''}
+          elementId="bio"
+          onUiInput={(e) => handleChange('bio')(e.detail)}
           placeholder="Tell us about yourself"
           rows={4}
+          value={formData.bio}
         />
         {errors.bio && <p className="text-red-500 text-sm">{errors.bio}</p>}
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="avatar">Avatar URL</Label>
+      <div className="flex flex-col gap-2">
+        <UiLabel htmlFor="avatar">Avatar URL</UiLabel>
         <div className="flex items-start gap-3">
-          <div className="flex-1 space-y-2">
-            <Input
-              id="avatar"
+          <div className="flex flex-1 flex-col gap-2">
+            <UiInput
+              customClass={errors.avatar ? 'border-red-500' : ''}
+              elementId="avatar"
+              onUiInput={(e) => handleChange('avatar')(e.detail)}
+              placeholder="https://example.com/avatar.png"
               type="url"
               value={formData.avatar}
-              onChange={handleChange('avatar')}
-              placeholder="https://example.com/avatar.png"
             />
             {errors.avatar && <p className="text-red-500 text-sm">{errors.avatar}</p>}
           </div>
           {formData.avatar && !errors.avatar && (
             <img
-              src={formData.avatar}
               alt="Avatar preview"
               className="size-10 shrink-0 rounded-md border border-zinc-300 object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = 'none'
               }}
+              src={formData.avatar}
             />
           )}
         </div>
       </div>
 
       <div className="flex justify-between gap-3">
-        <Button type="button" onClick={goToDashboard} className="w-44 bg-zinc-200 text-zinc-900 hover:bg-zinc-300">
+        <UiButton customClass="w-44" onClick={goToDashboard} type="button" variant="secondary">
           Cancel
-        </Button>
-        <Button type="submit" className="w-44" disabled={isSubmitting}>
+        </UiButton>
+        <UiButton customClass="w-44" disabled={isSubmitting} type="submit">
           {isSubmitting ? 'Saving...' : 'Save Changes'}
-        </Button>
+        </UiButton>
       </div>
     </form>
   )

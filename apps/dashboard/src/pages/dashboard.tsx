@@ -19,7 +19,7 @@ export function DashboardPage() {
   return (
     <PageWrapper>
       <div className="flex flex-col gap-6">
-        <Hero title={greeting} description="Check the information of your smart house." image={visionaryTechnology} />
+        <Hero description="Check the information of your smart house." image={visionaryTechnology} title={greeting} />
         <div className="grid grid-cols-3 gap-6">
           {cards.map((card) => (
             <InfoCard key={card.title} {...card} />

@@ -17,7 +17,7 @@ export function RouterProvider() {
   return (
     <>
       <TanStackRouterProvider router={router} />
-      {process.env.NODE_ENV === 'development' && <TanStackRouterDevtools router={router} position="bottom-right" />}
+      {process.env.NODE_ENV === 'development' && <TanStackRouterDevtools position="bottom-right" router={router} />}
     </>
   )
 }

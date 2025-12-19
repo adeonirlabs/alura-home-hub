@@ -11,7 +11,7 @@ export function Hero({ title, description, image }: HeroProps) {
         <p className="font-medium text-4xl">{title}</p>
         <span className="text-lg text-zinc-700">{description}</span>
       </div>
-      {image && <img src={image} alt="" className="mr-32 h-80" />}
+      {image && <img alt="" className="mr-32 h-80" src={image} />}
     </section>
   )
 }
