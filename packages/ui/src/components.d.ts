@@ -7,7 +7,8 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
     interface UiButton {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
         /**
           * @default false
          */
@@ -30,27 +31,33 @@ export namespace Components {
         "variant": 'primary' | 'secondary' | 'outline' | 'ghost';
     }
     interface UiCard {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCardContent {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCardFooter {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCardHeader {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCheckbox {
+        "attrs"?: Record<string, unknown>;
         /**
           * @default false
          */
         "checked": boolean;
-        "class": string;
+        "customClass": string;
         /**
           * @default false
          */
         "disabled": boolean;
+        "elementId"?: string;
         /**
           * @default false
          */
@@ -59,55 +66,66 @@ export namespace Components {
         "value"?: string;
     }
     interface UiDialog {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
         "close": () => Promise<void>;
+        "customClass": string;
         "open": () => Promise<void>;
     }
     interface UiDialogClose {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiDialogContent {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiDialogDescription {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiDialogFooter {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiDialogHeader {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiDialogTitle {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiDropdown {
         /**
           * @default 'start'
          */
         "align": 'start' | 'end';
-        "class": string;
+        "attrs"?: Record<string, unknown>;
         "close": () => Promise<void>;
+        "customClass": string;
         "open": () => Promise<void>;
         "toggle": () => Promise<void>;
     }
     interface UiDropdownItem {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
         /**
           * @default false
          */
         "disabled": boolean;
     }
     interface UiDropdownSeparator {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
     }
     interface UiInput {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
         /**
           * @default false
          */
         "disabled": boolean;
-        "inputId"?: string;
+        "elementId"?: string;
         "name"?: string;
         "placeholder"?: string;
         /**
@@ -117,11 +135,13 @@ export namespace Components {
         "value"?: string;
     }
     interface UiLabel {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
         "htmlFor"?: string;
     }
     interface UiLink {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
         "href"?: string;
         /**
           * @default '_self'
@@ -129,24 +149,21 @@ export namespace Components {
         "target"?: '_blank' | '_self' | '_parent' | '_top';
     }
     interface UiTextarea {
-        "class": string;
+        "attrs"?: Record<string, unknown>;
+        "customClass": string;
         /**
           * @default false
          */
         "disabled": boolean;
+        "elementId"?: string;
         "name"?: string;
         "placeholder"?: string;
         /**
           * @default 3
          */
         "rows": number;
-        "textareaId"?: string;
         "value"?: string;
     }
-}
-export interface UiButtonCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLUiButtonElement;
 }
 export interface UiCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -181,18 +198,7 @@ export interface UiTextareaCustomEvent<T> extends CustomEvent<T> {
     target: HTMLUiTextareaElement;
 }
 declare global {
-    interface HTMLUiButtonElementEventMap {
-        "uiClick": MouseEvent;
-    }
     interface HTMLUiButtonElement extends Components.UiButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLUiButtonElementEventMap>(type: K, listener: (this: HTMLUiButtonElement, ev: UiButtonCustomEvent<HTMLUiButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLUiButtonElementEventMap>(type: K, listener: (this: HTMLUiButtonElement, ev: UiButtonCustomEvent<HTMLUiButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLUiButtonElement: {
         prototype: HTMLUiButtonElement;
@@ -240,7 +246,7 @@ declare global {
         new (): HTMLUiCheckboxElement;
     };
     interface HTMLUiDialogElementEventMap {
-        "uiOpenChange": boolean;
+        "openChange": boolean;
     }
     interface HTMLUiDialogElement extends Components.UiDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUiDialogElementEventMap>(type: K, listener: (this: HTMLUiDialogElement, ev: UiDialogCustomEvent<HTMLUiDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -274,7 +280,7 @@ declare global {
         new (): HTMLUiDialogCloseElement;
     };
     interface HTMLUiDialogContentElementEventMap {
-        "uiDialogClose": void;
+        "dialogClose": void;
     }
     interface HTMLUiDialogContentElement extends Components.UiDialogContent, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUiDialogContentElementEventMap>(type: K, listener: (this: HTMLUiDialogContentElement, ev: UiDialogContentCustomEvent<HTMLUiDialogContentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -315,7 +321,7 @@ declare global {
         new (): HTMLUiDialogTitleElement;
     };
     interface HTMLUiDropdownElementEventMap {
-        "uiOpenChange": boolean;
+        "openChange": boolean;
     }
     interface HTMLUiDropdownElement extends Components.UiDropdown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUiDropdownElementEventMap>(type: K, listener: (this: HTMLUiDropdownElement, ev: UiDropdownCustomEvent<HTMLUiDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -429,7 +435,8 @@ declare global {
 }
 declare namespace LocalJSX {
     interface UiButton {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         /**
           * @default false
          */
@@ -438,7 +445,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "loading"?: boolean;
-        "onUiClick"?: (event: UiButtonCustomEvent<MouseEvent>) => void;
         /**
           * @default 'md'
          */
@@ -453,27 +459,33 @@ declare namespace LocalJSX {
         "variant"?: 'primary' | 'secondary' | 'outline' | 'ghost';
     }
     interface UiCard {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCardContent {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCardFooter {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCardHeader {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiCheckbox {
+        "attrs"?: Record<string, unknown>;
         /**
           * @default false
          */
         "checked"?: boolean;
-        "class"?: string;
+        "customClass"?: string;
         /**
           * @default false
          */
         "disabled"?: boolean;
+        "elementId"?: string;
         /**
           * @default false
          */
@@ -483,39 +495,48 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     interface UiDialog {
-        "class"?: string;
-        "onUiOpenChange"?: (event: UiDialogCustomEvent<boolean>) => void;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
+        "onOpenChange"?: (event: UiDialogCustomEvent<boolean>) => void;
     }
     interface UiDialogClose {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         "onUiDialogClose"?: (event: UiDialogCloseCustomEvent<void>) => void;
     }
     interface UiDialogContent {
-        "class"?: string;
-        "onUiDialogClose"?: (event: UiDialogContentCustomEvent<void>) => void;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
+        "onDialogClose"?: (event: UiDialogContentCustomEvent<void>) => void;
     }
     interface UiDialogDescription {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiDialogFooter {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiDialogHeader {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiDialogTitle {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiDropdown {
         /**
           * @default 'start'
          */
         "align"?: 'start' | 'end';
-        "class"?: string;
-        "onUiOpenChange"?: (event: UiDropdownCustomEvent<boolean>) => void;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
+        "onOpenChange"?: (event: UiDropdownCustomEvent<boolean>) => void;
     }
     interface UiDropdownItem {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         /**
           * @default false
          */
@@ -523,15 +544,17 @@ declare namespace LocalJSX {
         "onUiSelect"?: (event: UiDropdownItemCustomEvent<void>) => void;
     }
     interface UiDropdownSeparator {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
     }
     interface UiInput {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         /**
           * @default false
          */
         "disabled"?: boolean;
-        "inputId"?: string;
+        "elementId"?: string;
         "name"?: string;
         "onUiBlur"?: (event: UiInputCustomEvent<FocusEvent>) => void;
         "onUiChange"?: (event: UiInputCustomEvent<string>) => void;
@@ -544,11 +567,13 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     interface UiLabel {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         "htmlFor"?: string;
     }
     interface UiLink {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         "href"?: string;
         /**
           * @default '_self'
@@ -556,11 +581,13 @@ declare namespace LocalJSX {
         "target"?: '_blank' | '_self' | '_parent' | '_top';
     }
     interface UiTextarea {
-        "class"?: string;
+        "attrs"?: Record<string, unknown>;
+        "customClass"?: string;
         /**
           * @default false
          */
         "disabled"?: boolean;
+        "elementId"?: string;
         "name"?: string;
         "onUiBlur"?: (event: UiTextareaCustomEvent<FocusEvent>) => void;
         "onUiChange"?: (event: UiTextareaCustomEvent<string>) => void;
@@ -570,7 +597,6 @@ declare namespace LocalJSX {
           * @default 3
          */
         "rows"?: number;
-        "textareaId"?: string;
         "value"?: string;
     }
     interface IntrinsicElements {

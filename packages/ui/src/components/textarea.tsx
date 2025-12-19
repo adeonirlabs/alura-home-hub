@@ -4,16 +4,17 @@ import { cn } from '../utils/cn'
 @Component({
   tag: 'ui-textarea',
   styleUrl: 'textarea.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiTextarea {
   @Prop({ mutable: true }) value?: string
-  @Prop() placeholder?: string
   @Prop() disabled: boolean = false
-  @Prop() rows: number = 3
-  @Prop() class: string
+  @Prop() elementId?: string
   @Prop() name?: string
-  @Prop() textareaId?: string
+  @Prop() placeholder?: string
+  @Prop() rows: number = 3
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   @Event() uiInput: EventEmitter<string>
   @Event() uiChange: EventEmitter<string>
@@ -39,20 +40,21 @@ export class UiTextarea {
     return (
       <Host>
         <textarea
-          data-slot="textarea"
-          id={this.textareaId}
-          name={this.name}
-          value={this.value}
-          placeholder={this.placeholder}
-          disabled={this.disabled}
-          rows={this.rows}
-          onInput={this.handleInput}
-          onChange={this.handleChange}
-          onBlur={this.handleBlur}
+          {...this.attrs}
           class={cn(
             'flex min-h-20 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 transition-shadow',
-            this.class,
+            this.customClass,
           )}
+          data-slot="textarea"
+          disabled={this.disabled}
+          id={this.elementId}
+          name={this.name}
+          onBlur={this.handleBlur}
+          onChange={this.handleChange}
+          onInput={this.handleInput}
+          placeholder={this.placeholder}
+          rows={this.rows}
+          value={this.value}
         />
       </Host>
     )

@@ -4,14 +4,19 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-dialog-title',
   styleUrl: 'title.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiDialogTitle {
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   render() {
     return (
-      <Host data-slot="dialog-title" class={cn('font-semibold text-lg leading-none tracking-tight', this.class)}>
+      <Host
+        {...this.attrs}
+        class={cn('font-semibold text-lg leading-none tracking-tight', this.customClass)}
+        data-slot="dialog-title"
+      >
         <slot />
       </Host>
     )

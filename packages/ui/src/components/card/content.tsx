@@ -4,14 +4,15 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-card-content',
   styleUrl: 'content.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiCardContent {
-  @Prop() class?: string
+  @Prop() customClass?: string
+  @Prop() attrs?: Record<string, unknown>
 
   render() {
     return (
-      <Host data-slot="card-content" class={cn('px-6', this.class)}>
+      <Host {...this.attrs} class={cn('px-6', this.customClass)} data-slot="card-content">
         <slot />
       </Host>
     )

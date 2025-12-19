@@ -4,16 +4,18 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-dialog-footer',
   styleUrl: 'footer.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiDialogFooter {
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   render() {
     return (
       <Host
+        {...this.attrs}
+        class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-2', this.customClass)}
         data-slot="dialog-footer"
-        class={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-2', this.class)}
       >
         <slot />
       </Host>

@@ -8,15 +8,17 @@ export type CheckboxState = 'checked' | 'unchecked' | 'indeterminate'
 @Component({
   tag: 'ui-checkbox',
   styleUrl: 'checkbox.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiCheckbox {
   @Prop({ mutable: true }) checked: boolean = false
-  @Prop() indeterminate: boolean = false
   @Prop() disabled: boolean = false
-  @Prop() class: string
+  @Prop() indeterminate: boolean = false
+  @Prop() elementId?: string
   @Prop() name?: string
   @Prop() value?: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   @Event() uiChange: EventEmitter<boolean>
 
@@ -48,25 +50,27 @@ export class UiCheckbox {
       <Host>
         {/* biome-ignore lint/a11y/useSemanticElements: using button with role="checkbox" for custom styling like reka-ui/radix-ui */}
         <button
-          data-slot="checkbox"
-          type="button"
-          role="checkbox"
+          {...this.attrs}
           aria-checked={isIndeterminate ? 'mixed' : isChecked}
           aria-disabled={this.disabled}
-          data-state={state}
-          data-disabled={this.disabled ? '' : undefined}
-          disabled={this.disabled}
-          onClick={this.handleClick}
-          onKeyDown={this.handleKeyDown}
           class={cn(
             'peer inline-flex size-4 shrink-0 items-center justify-center rounded border border-zinc-300 shadow-sm transition-all',
-            this.class,
+            this.customClass,
           )}
+          data-disabled={this.disabled ? '' : undefined}
+          data-slot="checkbox"
+          data-state={state}
+          disabled={this.disabled}
+          id={this.elementId}
+          onClick={this.handleClick}
+          onKeyDown={this.handleKeyDown}
+          role="checkbox"
+          type="button"
         >
           {isChecked && <span class="size-3" innerHTML={Check} />}
           {isIndeterminate && <span class="size-3" innerHTML={Minus} />}
         </button>
-        {this.name && <input type="hidden" name={this.name} value={this.checked ? this.value || 'on' : ''} />}
+        {this.name && <input name={this.name} type="hidden" value={this.checked ? this.value || 'on' : ''} />}
       </Host>
     )
   }

@@ -7,7 +7,7 @@
 
 /* eslint-disable */
 
-import { type UiButtonCustomEvent, type UiInputCustomEvent, type UiTextareaCustomEvent } from "@home-hub/ui";
+import { type UiInputCustomEvent, type UiTextareaCustomEvent } from "@home-hub/ui";
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from "@home-hub/ui/dist/components/ui-button.js";
 import { UiCardContent as UiCardContentElement, defineCustomElement as defineUiCardContent } from "@home-hub/ui/dist/components/ui-card-content.js";
 import { UiCardFooter as UiCardFooterElement, defineCustomElement as defineUiCardFooter } from "@home-hub/ui/dist/components/ui-card-footer.js";
@@ -32,14 +32,14 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-export type UiButtonEvents = { onUiClick: EventName<UiButtonCustomEvent<MouseEvent>> };
+export type UiButtonEvents = NonNullable<unknown>;
 
 export const UiButton: StencilReactComponent<UiButtonElement, UiButtonEvents> = /*@__PURE__*/ createComponent<UiButtonElement, UiButtonEvents>({
     tagName: 'ui-button',
     elementClass: UiButtonElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onUiClick: 'uiClick' } as UiButtonEvents,
+    events: {} as UiButtonEvents,
     defineCustomElement: defineUiButton
 });
 
@@ -98,14 +98,14 @@ export const UiCheckbox: StencilReactComponent<UiCheckboxElement, UiCheckboxEven
     defineCustomElement: defineUiCheckbox
 });
 
-export type UiDialogEvents = { onUiOpenChange: EventName<CustomEvent<boolean>> };
+export type UiDialogEvents = { onOpenChange: EventName<CustomEvent<boolean>> };
 
 export const UiDialog: StencilReactComponent<UiDialogElement, UiDialogEvents> = /*@__PURE__*/ createComponent<UiDialogElement, UiDialogEvents>({
     tagName: 'ui-dialog',
     elementClass: UiDialogElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onUiOpenChange: 'uiOpenChange' } as UiDialogEvents,
+    events: { onOpenChange: 'openChange' } as UiDialogEvents,
     defineCustomElement: defineUiDialog
 });
 
@@ -120,14 +120,14 @@ export const UiDialogClose: StencilReactComponent<UiDialogCloseElement, UiDialog
     defineCustomElement: defineUiDialogClose
 });
 
-export type UiDialogContentEvents = { onUiDialogClose: EventName<CustomEvent<void>> };
+export type UiDialogContentEvents = { onDialogClose: EventName<CustomEvent<void>> };
 
 export const UiDialogContent: StencilReactComponent<UiDialogContentElement, UiDialogContentEvents> = /*@__PURE__*/ createComponent<UiDialogContentElement, UiDialogContentEvents>({
     tagName: 'ui-dialog-content',
     elementClass: UiDialogContentElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onUiDialogClose: 'uiDialogClose' } as UiDialogContentEvents,
+    events: { onDialogClose: 'dialogClose' } as UiDialogContentEvents,
     defineCustomElement: defineUiDialogContent
 });
 
@@ -175,14 +175,14 @@ export const UiDialogTitle: StencilReactComponent<UiDialogTitleElement, UiDialog
     defineCustomElement: defineUiDialogTitle
 });
 
-export type UiDropdownEvents = { onUiOpenChange: EventName<CustomEvent<boolean>> };
+export type UiDropdownEvents = { onOpenChange: EventName<CustomEvent<boolean>> };
 
 export const UiDropdown: StencilReactComponent<UiDropdownElement, UiDropdownEvents> = /*@__PURE__*/ createComponent<UiDropdownElement, UiDropdownEvents>({
     tagName: 'ui-dropdown',
     elementClass: UiDropdownElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onUiOpenChange: 'uiOpenChange' } as UiDropdownEvents,
+    events: { onOpenChange: 'openChange' } as UiDropdownEvents,
     defineCustomElement: defineUiDropdown
 });
 

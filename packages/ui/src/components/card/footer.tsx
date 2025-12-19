@@ -4,14 +4,15 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-card-footer',
   styleUrl: 'footer.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiCardFooter {
-  @Prop() class?: string
+  @Prop() customClass?: string
+  @Prop() attrs?: Record<string, unknown>
 
   render() {
     return (
-      <Host data-slot="card-footer" class={cn('flex items-center px-6', this.class)}>
+      <Host {...this.attrs} class={cn('flex items-center px-6', this.customClass)} data-slot="card-footer">
         <slot />
       </Host>
     )

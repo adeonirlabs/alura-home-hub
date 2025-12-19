@@ -5,10 +5,11 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-dialog-close',
   styleUrl: 'close.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiDialogClose {
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   @Event({ bubbles: true, composed: true }) uiDialogClose: EventEmitter<void>
 
@@ -27,12 +28,13 @@ export class UiDialogClose {
     return (
       <Host>
         <button
+          {...this.attrs}
+          aria-label="Close dialog"
+          class={cn('absolute top-4 right-4 rounded-sm opacity-70 transition-opacity', this.customClass)}
           data-slot="dialog-close"
-          type="button"
           onClick={this.handleClick}
           onKeyDown={this.handleKeydown}
-          aria-label="Close dialog"
-          class={cn('absolute top-4 right-4 rounded-sm opacity-70 transition-opacity', this.class)}
+          type="button"
         >
           <span class="size-4" innerHTML={X} />
         </button>

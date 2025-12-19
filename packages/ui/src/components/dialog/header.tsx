@@ -4,14 +4,19 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-dialog-header',
   styleUrl: 'header.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiDialogHeader {
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   render() {
     return (
-      <Host data-slot="dialog-header" class={cn('flex flex-col gap-2 text-center sm:text-left', this.class)}>
+      <Host
+        {...this.attrs}
+        class={cn('flex flex-col gap-2 text-center sm:text-left', this.customClass)}
+        data-slot="dialog-header"
+      >
         <slot />
       </Host>
     )

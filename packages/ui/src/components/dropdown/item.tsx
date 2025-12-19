@@ -4,11 +4,12 @@ import { cn } from '../../utils/cn'
 @Component({
   tag: 'ui-dropdown-item',
   styleUrl: 'item.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiDropdownItem {
   @Prop() disabled: boolean = false
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   @Event() uiSelect: EventEmitter<void>
 
@@ -29,16 +30,17 @@ export class UiDropdownItem {
     return (
       <Host>
         <div
-          data-slot="dropdown-item"
-          role="menuitem"
-          tabIndex={this.disabled ? -1 : 0}
-          onClick={this.handleClick}
-          onKeyDown={this.handleKeydown}
-          data-disabled={this.disabled ? '' : undefined}
+          {...this.attrs}
           class={cn(
             'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors',
-            this.class,
+            this.customClass,
           )}
+          data-disabled={this.disabled ? '' : undefined}
+          data-slot="dropdown-item"
+          onClick={this.handleClick}
+          onKeyDown={this.handleKeydown}
+          role="menuitem"
+          tabIndex={this.disabled ? -1 : 0}
         >
           <slot />
         </div>

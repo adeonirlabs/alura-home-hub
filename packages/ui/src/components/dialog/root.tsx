@@ -1,52 +1,87 @@
-import { Component, Element, Event, type EventEmitter, Host, h, Listen, Method, Prop, State } from '@stencil/core'
+import {
+  Component,
+  Element,
+  Event,
+  type EventEmitter,
+  Host,
+  h,
+  Listen,
+  Method,
+  Prop,
+  State,
+  Watch,
+} from '@stencil/core'
 
 @Component({
   tag: 'ui-dialog',
   styleUrl: 'root.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiDialog {
+  private static openDialogCount = 0
+
   @Element() el: HTMLElement
 
   @State() isOpen: boolean = false
 
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
-  @Event() uiOpenChange: EventEmitter<boolean>
+  @Event() openChange: EventEmitter<boolean>
 
   @Method()
   async open() {
+    if (UiDialog.openDialogCount === 0) {
+      document.body.style.overflow = 'hidden'
+    }
+    UiDialog.openDialogCount++
     this.isOpen = true
-    this.uiOpenChange.emit(true)
-    document.body.style.overflow = 'hidden'
+    this.openChange.emit(true)
   }
 
   @Method()
   async close() {
+    UiDialog.openDialogCount--
+    if (UiDialog.openDialogCount === 0) {
+      document.body.style.overflow = ''
+    }
     this.isOpen = false
-    this.uiOpenChange.emit(false)
-    document.body.style.overflow = ''
+    this.openChange.emit(false)
   }
 
-  @Listen('keydown', { target: 'window' })
-  handleEscape(event: KeyboardEvent) {
+  @Watch('isOpen')
+  handleOpenChange(newValue: boolean) {
+    if (newValue) {
+      window.addEventListener('keydown', this.handleEscape)
+    } else {
+      window.removeEventListener('keydown', this.handleEscape)
+    }
+  }
+
+  handleEscape = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && this.isOpen) {
       this.close()
     }
   }
 
-  @Listen('uiDialogClose')
+  @Listen('dialogClose')
   handleDialogClose() {
     this.close()
   }
 
   disconnectedCallback() {
-    document.body.style.overflow = ''
+    window.removeEventListener('keydown', this.handleEscape)
+    if (this.isOpen) {
+      UiDialog.openDialogCount--
+      if (UiDialog.openDialogCount === 0) {
+        document.body.style.overflow = ''
+      }
+    }
   }
 
   render() {
     return (
-      <Host data-slot="dialog">
+      <Host {...this.attrs} data-slot="dialog">
         <slot name="trigger" />
         {this.isOpen && <slot />}
       </Host>

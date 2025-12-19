@@ -4,19 +4,21 @@ import { cn } from '../utils/cn'
 @Component({
   tag: 'ui-label',
   styleUrl: 'label.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiLabel {
   @Prop() htmlFor?: string
-  @Prop() class: string
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
   render() {
     return (
       <Host>
         <label
+          {...this.attrs}
+          class={cn('font-medium text-sm text-zinc-700 leading-none', this.customClass)}
           data-slot="label"
           htmlFor={this.htmlFor}
-          class={cn('font-medium text-sm text-zinc-700 leading-none', this.class)}
         >
           <slot />
         </label>

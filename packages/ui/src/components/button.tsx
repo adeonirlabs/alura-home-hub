@@ -1,24 +1,33 @@
-import { Component, Event, type EventEmitter, Host, h, Prop } from '@stencil/core'
+import { Component, Element, Host, h, Prop } from '@stencil/core'
+import LoaderCircle from 'lucide-static/icons/loader-circle.svg'
 import { cn } from '../utils/cn'
 
 @Component({
   tag: 'ui-button',
   styleUrl: 'button.css',
-  shadow: true,
+  shadow: false,
 })
 export class UiButton {
-  @Prop() variant: 'primary' | 'secondary' | 'outline' | 'ghost' = 'primary'
-  @Prop() size: 'sm' | 'md' | 'lg' = 'md'
+  @Element() el: HTMLElement
+
   @Prop() disabled: boolean = false
   @Prop() loading: boolean = false
-  @Prop() class: string
+  @Prop() size: 'sm' | 'md' | 'lg' = 'md'
   @Prop() type: 'button' | 'submit' | 'reset' = 'button'
+  @Prop() variant: 'primary' | 'secondary' | 'outline' | 'ghost' = 'primary'
+  @Prop() customClass: string
+  @Prop() attrs?: Record<string, unknown>
 
-  @Event() uiClick: EventEmitter<MouseEvent>
+  private handleClick = () => {
+    if (this.disabled || this.loading) return
 
-  private handleClick = (event: MouseEvent) => {
-    if (!this.disabled && !this.loading) {
-      this.uiClick.emit(event)
+    const form = this.el.closest('form')
+    if (!form) return
+
+    if (this.type === 'submit') {
+      form.requestSubmit()
+    } else if (this.type === 'reset') {
+      form.reset()
     }
   }
 
@@ -45,19 +54,22 @@ export class UiButton {
     return (
       <Host>
         <button
-          data-slot="button"
-          data-variant={this.variant}
-          type={this.type}
-          disabled={this.disabled || this.loading}
-          onClick={this.handleClick}
+          {...this.attrs}
+          aria-busy={this.loading}
+          aria-live={this.loading ? 'polite' : undefined}
           class={cn(
             'inline-flex cursor-pointer items-center justify-center rounded-md font-medium shadow-sm transition-all',
             this.getVariantClasses(),
             this.getSizeClasses(),
-            this.class,
+            this.customClass,
           )}
+          data-slot="button"
+          data-variant={this.variant}
+          disabled={this.disabled || this.loading}
+          onClick={this.handleClick}
+          type={this.type}
         >
-          {this.loading && <span class="mr-2">Loading...</span>}
+          {this.loading && <span class="mr-2 animate-spin" innerHTML={LoaderCircle} />}
           <slot />
         </button>
       </Host>
