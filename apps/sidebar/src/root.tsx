@@ -80,13 +80,13 @@ export default function Root() {
       )}
     >
       <Header collapsed={collapsed} onToggle={toggle} />
-      <Navigation items={navItems} collapsed={collapsed} />
+      <Navigation collapsed={collapsed} items={navItems} />
 
       <div className="flex-1" />
 
-      <div className="space-y-2 p-4">
-        <Footer items={footerItems} collapsed={collapsed} />
-        <User user={userData} items={userItems} collapsed={collapsed} />
+      <div className="flex flex-col gap-2 p-4">
+        <Footer collapsed={collapsed} items={footerItems} />
+        <User collapsed={collapsed} items={userItems} user={userData} />
       </div>
     </div>
   )

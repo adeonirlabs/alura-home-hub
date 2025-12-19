@@ -27,12 +27,12 @@ type UserProps = {
 function CollapsedContent() {
   return (
     <motion.div
-      key="collapsed"
-      initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
       className="flex size-8 items-center justify-center"
+      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }}
+      key="collapsed"
+      transition={{ duration: 0.3 }}
     >
       <UserIcon className="pointer-events-none size-4 text-zinc-600" />
     </motion.div>
@@ -42,17 +42,17 @@ function CollapsedContent() {
 function ExpandedContent({ user }: { user: UserData }) {
   return (
     <motion.div
-      key="expanded"
-      initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, delay: 0.15 }}
       className="flex h-12 w-full items-center gap-2 px-2"
+      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }}
+      key="expanded"
+      transition={{ duration: 0.3, delay: 0.15 }}
     >
       <img
-        src={user.avatar}
         alt={user.name}
         className="pointer-events-none size-8 shrink-0 rounded-md object-cover grayscale-100"
+        src={user.avatar}
       />
       <div className="flex flex-1 items-center justify-between gap-2 overflow-hidden whitespace-nowrap">
         <div className="flex flex-col items-start text-left">
@@ -71,11 +71,11 @@ export function User({ user, items, collapsed }: UserProps) {
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
           <button
-            type="button"
             className={cn(
               'flex cursor-pointer items-center rounded-md outline-0 transition-colors hover:bg-zinc-200 hover:[&_svg]:text-indigo-500',
               collapsed ? 'justify-center' : 'w-full',
             )}
+            type="button"
           >
             <AnimatePresence mode="wait">
               {collapsed ? <CollapsedContent /> : <ExpandedContent user={user} />}
@@ -84,9 +84,9 @@ export function User({ user, items, collapsed }: UserProps) {
         </DropdownMenu.Trigger>
 
         <DropdownMenu.Portal>
-          <DropdownMenu.Content side="right" align="end">
+          <DropdownMenu.Content align="end" side="right">
             <div className="flex items-center gap-2 border-zinc-200 border-b p-2">
-              <img src={user.avatar} alt={user.name} className="size-8 rounded-md" />
+              <img alt={user.name} className="size-8 rounded-md" src={user.avatar} />
               <div className="flex flex-col">
                 <span className="font-medium text-sm">{user.name}</span>
                 <span className="text-xs text-zinc-400">{user.email}</span>

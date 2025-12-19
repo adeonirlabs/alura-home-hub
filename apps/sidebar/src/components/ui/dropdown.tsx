@@ -13,9 +13,9 @@ function Content({
 }: ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>) {
   return (
     <DropdownMenuPrimitive.Content
+      className={cn('min-w-56 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg', className)}
       data-slot="dropdown-content"
       sideOffset={sideOffset}
-      className={cn('min-w-56 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg', className)}
       {...props}
     />
   )
@@ -24,11 +24,11 @@ function Content({
 function Item({ className, ...props }: ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>) {
   return (
     <DropdownMenuPrimitive.Item
-      data-slot="dropdown-item"
       className={cn(
         'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none hover:bg-zinc-200',
         className,
       )}
+      data-slot="dropdown-item"
       {...props}
     />
   )
@@ -37,8 +37,8 @@ function Item({ className, ...props }: ComponentPropsWithoutRef<typeof DropdownM
 function Separator({ className, ...props }: ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>) {
   return (
     <DropdownMenuPrimitive.Separator
-      data-slot="dropdown-separator"
       className={cn('my-1 h-px bg-zinc-200', className)}
+      data-slot="dropdown-separator"
       {...props}
     />
   )
