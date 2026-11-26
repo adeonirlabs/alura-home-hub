@@ -7,7 +7,8 @@
     "lint": "biome check --write",
     "build": "concurrently pnpm:build:*",
     "build:webpack": "webpack --mode=production",
-    "build:types": "tsc"
+    "build:types": "tsc",
+    "postbuild": "rm -rf dist/mfe && mkdir -p dist/mfe && cp -R ../utils/dist dist/mfe/utils && cp -R ../auth/dist dist/mfe/auth && cp -R ../sidebar/dist dist/mfe/sidebar && cp -R ../dashboard/dist dist/mfe/dashboard && cp -R ../../parcels/toast-center/dist dist/mfe/toast-center && cp dist/index.html dist/404.html"
   },
   "dependencies": {
     "@home-hub/ui": "workspace:*",

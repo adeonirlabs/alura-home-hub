@@ -10,6 +10,16 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "loader/**"]
     },
+    "@home-hub/root-config#build": {
+      "dependsOn": [
+        "^build",
+        "@home-hub/auth#build",
+        "@home-hub/sidebar#build",
+        "@home-hub/dashboard#build",
+        "@home-hub/toast-center#build"
+      ],
+      "outputs": ["dist/**"]
+    },
     "lint": {
       "cache": false
     }

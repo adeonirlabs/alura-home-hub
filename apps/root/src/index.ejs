@@ -48,6 +48,21 @@
     <!-- Add your organization's prod import map URL to this script's src  -->
     <!-- <script type="injector-importmap" src="/importmap.json"></script> -->
 
+    <% if (!isLocal) { %>
+    <script type="injector-importmap">
+      {
+        "imports": {
+          "@home-hub/root-config": "/home-hub-root-config.js",
+          "@home-hub/utils": "/mfe/utils/home-hub-utils.js",
+          "@home-hub/auth": "/mfe/auth/home-hub-auth.js",
+          "@home-hub/sidebar": "/mfe/sidebar/home-hub-sidebar.js",
+          "@home-hub/dashboard": "/mfe/dashboard/home-hub-dashboard.js",
+          "@home-hub/toast-center": "/mfe/toast-center/home-hub-toast-center.js"
+        }
+      }
+    </script>
+    <% } %>
+
     <% if (isLocal) { %>
     <script type="injector-importmap">
       {
